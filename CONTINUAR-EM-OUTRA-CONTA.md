@@ -3493,3 +3493,14 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      criar a senha, aviso do spam. O mesmo texto entrou no `crystal-em-casa/n8n/compra-assiny.json` (versão de 24/10,
      que lê de "Conferir e enxugar"), para não voltar o texto antigo quando ela for publicada. Quem cola no n8n é o
      dono; o Claude não edita o fluxo.
+194. **28/11 (~21:15 UTC): VPS vista pelo conector da Hostinger (só leitura) — DISCO EM 92,6 %.**
+     - VM `srv2006998` (KVM 4, 4 vCPU, 16 GB, 200 GB), estado `running`.
+     - **CPU:** 5 a 8 % o dia todo; pico de ~15 % uma vez por dia, no backup das 03:30. **Memória:** 3,6 GB de 16 GB,
+       estável. Nenhum sinal de sufoco na máquina.
+     - **Disco: 198,8 GB de 214,7 GB (92,6 %), 16 GB livres.** Cresceu 3,1 a 3,6 GB a cada backup da madrugada em
+       25, 26 e 27/11 (88,2 % → 93,3 %); em 28/11 o backup apagou mais do que gravou (−1,8 GB). Entre backups cresce
+       ~0,4 GB por dia. O dump do `crystal_web_chat` sozinho tem 3,6 GB e a VPS guarda 14 dias (154 arquivos em 20/11).
+       **Se o disco encher, o Postgres para e cai tudo** (app, n8n, Chatwoot). É o risco real de instabilidade.
+     - **Uptime de 43 dias** (desde 16/10): o "System restart required" continua pendente.
+     - Pedido ao dono (só leitura): `df -h /`, `du -sh /root/crystal/backups`, `docker system df`, para decidir onde
+       liberar espaço (imagens antigas do Docker e retenção local dos backups, já que há cópia no R2).
