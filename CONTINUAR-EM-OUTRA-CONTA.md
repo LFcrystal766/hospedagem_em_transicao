@@ -3504,3 +3504,9 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Uptime de 43 dias** (desde 16/10): o "System restart required" continua pendente.
      - Pedido ao dono (só leitura): `df -h /`, `du -sh /root/crystal/backups`, `docker system df`, para decidir onde
        liberar espaço (imagens antigas do Docker e retenção local dos backups, já que há cópia no R2).
+195. **01/12: compra pelo PayPal liberada à mão (pedido do suporte).** Cliente de fora do Brasil (telefone da Suíça),
+     e-mail `j***@gmail.com`. Não existia na base antiga, nas compras nem pelo telefone. Liberado com
+     `app_aluno_corrigir_cadastro('liberar_manual', …)` → `liberado`; nota na oferta ("Compra pelo PayPal, liberada à
+     mão em 01/12/2026 a pedido da equipe"); login `liberado = true`. Nome gravado: só o primeiro nome tirado do
+     e-mail, porque o suporte não mandou o nome; dá para corrigir na ficha. Sem referência de transação, então um
+     reembolso no PayPal NÃO corta sozinho: é à mão. O PayPal não passa pelo nosso n8n (só a Assiny).
