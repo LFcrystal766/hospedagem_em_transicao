@@ -3620,3 +3620,35 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Pendente do suporte:** corrigir o e-mail também na Assiny. Reembolso e renovação chegam com o e-mail que está
        lá; com o errado, um reembolso não bloquearia este acesso.
      - **Melhoria a propor:** o painel trocar o e-mail da compra de quem ainda não entrou no app.
+201. **02/12 (noite): o dono pediu "corrija as 3 que ficaram e as 18 falhas antigas". Versão nova: `sha-0b9a409`.**
+     - **Branch `painel/espanhol`:** `3c40a4c` (as correções) + `0b9a409` (um teste que fixava a conta antiga do rótulo
+       "Conversa"). Sem migração nova. **Substitui a `sha-3ba0577`**; se ela já subiu, esta sobe por cima.
+     - **As 3 que ficaram da revisão:**
+       1. **Ficha do cliente:** `GET /staff/alunos/:id` devolve `idioma`, `pais`, `idioma_pais_em` e
+          `idioma_pais_pedido_em`; a aba Resumo mostra "Espanhol · México (escolhido em …)" ou "Ainda não escolheu (a
+          tela aparece desde …)". Nada aparece para quem nunca foi perguntado.
+       2. **Contas antigas:** `IDIOMA_PAIS_CONTA_DESDE` = 15/10/2026. Conta criada antes nunca é primeiro acesso (no
+          `/me` e no UPDATE condicional). Saiu do roteiro a consulta "antes de ligar".
+       3. **Roda de países do iPhone antigo:** no envio e ao sair da lista, vale o valor que a lista mostra (não só o
+          estado do React). O e2e da tela passou a rodar também no projeto `iphone15` (WebKit), com contas próprias.
+          **Continua valendo olhar uma vez num iPhone de verdade**: simulação não é aparelho.
+     - **As 18 falhas antigas do e2e do GitHub:**
+       - **14 de `mensagens-midia.spec.ts`: causa achada.** O job `e2e` do CI não instalava o `ffmpeg` (o `gate` e a
+         imagem de produção instalam). Sem `ffprobe`, a API responde 415 a todo áudio e 400 a todo vídeo. **Não era
+         defeito do app.** Correção: passo "Install ffmpeg" no job `e2e` de `.github/workflows/ci.yml`. Aqui, com
+         `ffmpeg`, o arquivo inteiro passa no Chromium, no Android e no iPhone 15 (WebKit).
+       - **4 de `mobile-audit.spec.ts`: layout, corrigidas.**
+         - `/equipe/mensagens` a 360 px (admin, suporte e técnico): o `fieldset` de "O que enviar" não encolhia
+           (largura mínima do conteúdo) e o controle passava 8 px da tela. Agora `min-w-0` no `fieldset` e nos
+           rótulos, sem `flex-wrap`, e o texto quebra em duas linhas. Conferido a 360 px com letra até 12% mais larga.
+         - início, "Conversa" travado, 375 px com letra Grande: 1,6 px da curva (mínimo 2). A conta do tamanho passou
+           de `86px + 60px × escala` para `56px + 90px × escala` (igual com a letra normal).
+         - **Estas 4 passavam aqui antes da correção** (o Chromium daqui é o 1243; o do CI, o 1234). A prova de
+           verdade é o CI.
+     - **Conferido aqui:** lint; tipos; 501 + 2.816 + 3.016 testes; 6 no Postgres 16 de verdade; e2e de idioma no
+       Chromium e no iPhone 15; mídia no Chromium, Android e iPhone 15; os 4 de layout no Chromium.
+     - **GitHub:** imagens `imagens-vps` run 46977637989; CI run 46977621953 (o e2e completo leva cerca de 1 h 40).
+       **Resultado do CI: a preencher** (check-in agendado). O esperado é 0 falhas; se sobrar alguma, é esta lista
+       que mostra o que não fechou.
+     - **Ferramentas:** WebKit local montado com `ux-harness/webkit-local.sh <worktree>` (baixou sem bloqueio);
+       para rodar: `PLAYWRIGHT_BROWSERS_PATH=<scratchpad>/pw-browsers E2E_WEBKIT=1 … playwright test --project=iphone15`.

@@ -1,6 +1,6 @@
 # Publicar: idioma e país no primeiro acesso + Enquetes de volta (02/12/2026)
 
-- **Versão:** branch `painel/espanhol`, imagem **`sha-3ba0577`** (commit `3ba0577`).
+- **Versão:** branch `painel/espanhol`, imagem **`sha-0b9a409`** (commit `0b9a409`).
 - **Pedido do dono (01–02/12):** quem entra no app pela primeira vez escolhe o idioma que fala e, em seguida, o país
   onde mora. Quem já está no app segue em português e não vê nada novo.
 - **O que tem:**
@@ -11,14 +11,26 @@
 
 ## Antes (técnica)
 
-- **Imagens prontas:** `imagens-vps` run 46933926030 (02/12, 18:05 UTC), com audit, build e push das 3 imagens.
-- **CI (run 46933492571):**
-  - audit, tipos, lint, testes (501 do pacote comum, 2.814 da API, 3.011 do web) e e2e do login só com e-mail: verdes;
-  - e2e completo: 493 passaram, 18 falharam, 58 pulados. **As 18 falhas são as mesmas da versão anterior**
-    (`sha-2b645e9`): 14 de mídia nas mensagens e 4 de layout. Nenhuma nova.
-- **A tela nova foi testada no Chrome** (painel e primeiro acesso, a 390 px). No Safari do iPhone, a conferência é a do
-  modo Teste, mais abaixo.
-- **Pode subir.**
+- **Esta é a segunda versão do dia.** A primeira foi a `sha-3ba0577` (18:05 UTC). A `sha-0b9a409` é ela mais as
+  correções pedidas pelo dono à noite. **Se a `sha-3ba0577` já subiu, é só subir esta por cima:** não tem migração
+  nova, e o passo 0 passa a esperar `sha-3ba0577` no lugar de `sha-7e9de25`.
+- **O que entrou a mais:**
+  - a ficha do cliente (aba Resumo) mostra o idioma, o país e a data da escolha, ou que a tela ainda espera resposta;
+  - conta criada antes de 15/10 nunca conta como primeiro acesso (antes dessa data o app não registrava a última
+    atividade, então não dava para saber quem já usava);
+  - a lista de países vale pelo que mostra, mesmo se a roda do iPhone antigo fechar sem avisar a troca;
+  - painel › Mensagens em celular estreito (360 px): as opções "Mensagem na conversa" e "Só notificação" não passam
+    mais da tela;
+  - início: o botão "Conversa" travado ganhou folga com a letra Grande.
+- **Imagens:** `imagens-vps` run 46977637989 (02/12, 21:50 UTC).
+- **Conferido aqui:** lint; tipos; 501 testes do pacote comum, 2.816 da API e 3.016 do web; 6 testes num Postgres 16
+  de verdade; no navegador, a tela de idioma no Chrome **e no motor do Safari (iPhone 15 simulado)**, os testes de mídia
+  nos dois e os quatro de layout.
+- **As 18 falhas antigas do GitHub:**
+  - 14 eram de mídia e só aconteciam no GitHub: o teste de navegador rodava sem o `ffmpeg`, que a API usa para ler
+    áudio e vídeo. Não era defeito do app (a imagem de produção sempre teve o `ffmpeg`). O pacote entrou no teste;
+  - 4 eram de layout e foram corrigidas (os dois últimos itens da lista acima).
+- **CI (run 46977621953):** ver o resultado no item 201 do CONTINUAR.
 
 ## O que muda para o cliente
 
@@ -45,7 +57,8 @@
 
 ## Subir (no terminal da VPS, um por vez)
 
-**0. Conferir o que está no ar.** Têm de aparecer os três serviços em `sha-7e9de25`. Se aparecer outra tag em qualquer
+**0. Conferir o que está no ar.** Têm de aparecer os três serviços em `sha-7e9de25` (ou os três em `sha-3ba0577`, se
+a primeira versão do dia já subiu). Se aparecer outra tag em qualquer
 um deles, **pare** e mande a saída para o Claude:
 
 ```bash
@@ -70,7 +83,7 @@ primeiro comando mostrar menos de 8 GB livres, **pare** e mande a saída para o 
 ```bash
 df -h /
 bash bootstrap-vps.sh backup
-REF=97b5ad29d2b998163bc31654cbc2c00aa8017d7e bash bootstrap-vps.sh app-subir sha-3ba0577
+REF=97b5ad29d2b998163bc31654cbc2c00aa8017d7e bash bootstrap-vps.sh app-subir sha-0b9a409
 ```
 
 **3. Passo da memória (sempre, depois de cada `app-subir`).**
@@ -92,7 +105,7 @@ docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U cry
 ```
 
 - **Certo:**
-  - os três serviços em `sha-3ba0577`;
+  - os três serviços em `sha-0b9a409`;
   - `"cpf":false` na linha do `curl`;
   - a última consulta responde sem erro, com `com_idioma` em `0` (a coluna existe e está vazia).
 
@@ -107,13 +120,6 @@ Em **Configurações › Produto › Idioma e país no primeiro acesso**. São t
    palavra LIGAR e o código por e-mail. Teste e Desligado gravam direto.
 
 - **Ordem sugerida:** Teste → conferir no iPhone → Ligado.
-- **Antes de ligar, uma conta (VPS, só leitura).** Quem criou a conta antes de 15/10, nunca viu o tutorial e não
-  voltou ao app desde então conta como primeiro acesso: se voltar com a chave ligada, vê a tela. O comando abaixo diz
-  quantos são. Se o número incomodar, mande para o Claude antes de ligar:
-
-  ```bash
-  docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U crystal -d crystal_web_chat -c "select count(*) from users where role = 'user' and not review and last_seen_at is null and tutorial_home_at is null and created_at < '2026-10-15';"
-  ```
 - **Para desligar:** volte a chave para Desligado. A tela some para todos na próxima abertura do app. As escolhas já
   feitas ficam guardadas.
 
@@ -124,8 +130,11 @@ Em **Configurações › Produto › Idioma e país no primeiro acesso**. São t
 3. **Em Teste, abrindo o app com a conta da equipe:** aparece "Escolha o seu idioma"; depois de escolher o país, entra
    no início normal; fechando e abrindo de novo, a tela não volta.
    - No iPhone, confira a lista de países: abrir, rolar, escolher o primeiro da lista (Argentina) e tocar em OK. O
-     teste automático roda no Chrome; a roda do iPhone só dá para conferir no aparelho.
+     teste automático roda no Chrome e no motor do Safari, e a tela já se protege se a roda fechar sem avisar a troca;
+     ainda assim, vale olhar uma vez no aparelho.
 4. **Depois de Ligado:** uma compra nova, no primeiro acesso, vê a tela.
+5. **Depois que um cliente escolher:** Painel › Clientes › ficha dele › aba Resumo mostra a linha "Idioma e país"
+   (a ficha é só de cliente; a conta da equipe usada no Teste não tem ficha).
 
 ## Ver as escolhas (VPS, só leitura)
 
@@ -138,6 +147,8 @@ docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U cry
 ## Volta
 
 - **Só a tela:** chave em Desligado, no painel. Não precisa de terminal.
+- **Para a `sha-3ba0577`** (se ela já estava no ar; fica sem as correções da noite): `app-subir sha-3ba0577` e o passo
+  da memória.
 - **A versão inteira, para a `sha-7e9de25`** (fica sem as Enquetes e sem a tela):
   `REF=97b5ad2… bash bootstrap-vps.sh app-subir sha-7e9de25` e o passo da memória.
 - **Sem volta de banco:** as quatro colunas novas podem ficar; a versão anterior não as lê.
