@@ -3609,3 +3609,14 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        passo da memória (entram na subida da `sha-3ba0577`); disco em 92,6%.
      - **GitHub:** o limite de chamadas da API por hora estourou nesta sessão às ~19:40 UTC; esperar antes de novas
        consultas.
+200. **02/12 (noite): suporte pediu acesso para o cliente Georgei, que comprou com o e-mail digitado errado.**
+     - **Situação:** compra de hoje (19:37 UTC, anual R$ 297, ativa) gravada em `crystal_compras` com o e-mail errado
+       (`g***@hotmail.com`). O e-mail certo não existia em lugar nenhum. O painel não deixou trocar ("e-mail não
+       existe"): o cliente ainda não tem conta no app, porque nunca entrou.
+     - **Feito (Supabase):** `app_aluno_trocar_email(<id da compra>, <e-mail certo>)` → `trocado`, origem `compra`.
+       Conferido: o login pelo e-mail certo responde `liberado = true`; o errado não acha mais nada.
+     - **Por que trocar e não criar "Liberação manual":** fica uma compra só, com a transação da Assiny. Uma linha
+       manual à parte deixaria o e-mail errado com acesso e a manual sem transação.
+     - **Pendente do suporte:** corrigir o e-mail também na Assiny. Reembolso e renovação chegam com o e-mail que está
+       lá; com o errado, um reembolso não bloquearia este acesso.
+     - **Melhoria a propor:** o painel trocar o e-mail da compra de quem ainda não entrou no app.
