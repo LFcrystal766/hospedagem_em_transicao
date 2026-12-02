@@ -30,7 +30,9 @@
   - 14 eram de mídia e só aconteciam no GitHub: o teste de navegador rodava sem o `ffmpeg`, que a API usa para ler
     áudio e vídeo. Não era defeito do app (a imagem de produção sempre teve o `ffmpeg`). O pacote entrou no teste;
   - 4 eram de layout e foram corrigidas (os dois últimos itens da lista acima).
-- **CI (run 46977621953):** ver o resultado no item 201 do CONTINUAR.
+- **CI (run 46977621953, fechado em 02/12 às 22:57 UTC): tudo verde.** audit, tipos, lint, testes, e2e do login só
+  com e-mail e o e2e completo: 514 passaram, 0 falharam, 58 pulados. As 18 falhas antigas sumiram.
+- **Pode subir.**
 
 ## O que muda para o cliente
 

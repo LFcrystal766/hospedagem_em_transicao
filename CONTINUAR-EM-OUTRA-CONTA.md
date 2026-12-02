@@ -3648,7 +3648,10 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Conferido aqui:** lint; tipos; 501 + 2.816 + 3.016 testes; 6 no Postgres 16 de verdade; e2e de idioma no
        Chromium e no iPhone 15; mídia no Chromium, Android e iPhone 15; os 4 de layout no Chromium.
      - **GitHub:** imagens `imagens-vps` run 46977637989; CI run 46977621953 (o e2e completo leva cerca de 1 h 40).
-       **Resultado do CI: a preencher** (check-in agendado). O esperado é 0 falhas; se sobrar alguma, é esta lista
-       que mostra o que não fechou.
+       **Resultado do CI (fechado em 02/12 às 22:57 UTC): TUDO VERDE.** `gate`, `audit`, e2e do login só com e-mail
+       e o e2e completo: **514 passaram, 0 falharam, 58 pulados** (1 h 13). Eram 493 e 18 na `sha-3ba0577`. Conferido
+       no log: as 14 de `mensagens-midia` passam (Chromium, Android e iPhone 15), as 4 de `mobile-audit` passam
+       (Chromium e WebKit) e o `idioma-pais.spec.ts` passa no Chromium e no iPhone 15. Nenhum teste instável.
+       **É o primeiro CI inteiro verde desde 12/11.** A `sha-0b9a409` PODE SUBIR.
      - **Ferramentas:** WebKit local montado com `ux-harness/webkit-local.sh <worktree>` (baixou sem bloqueio);
        para rodar: `PLAYWRIGHT_BROWSERS_PATH=<scratchpad>/pw-browsers E2E_WEBKIT=1 … playwright test --project=iphone15`.
