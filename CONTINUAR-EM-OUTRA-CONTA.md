@@ -3566,11 +3566,15 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **O que NÃO entrou (fases seguintes do plano, dependem do PRD):** telas em espanhol (~460 textos), a Crystal
        respondendo em espanhol (mexe em `apps/crystal`, só com autorização), fichas por país, "Idioma" no perfil para
        trocar depois, idioma e país na ficha do cliente no painel (hoje só por consulta na VPS, no roteiro).
-     - **Conferido aqui:** lint; tipos dos 4 pacotes; 501 testes do pacote comum; API e web completos (ver o fim deste
-       item); 6 testes num Postgres 16 de verdade (migração num banco vazio, checks, pedido condicional com duas
+     - **Conferido aqui:** lint; tipos dos 4 pacotes; 501 testes do pacote comum; 2.814 da API; 3.011 do web; 6 testes num Postgres 16 de verdade (migração num banco vazio, checks, pedido condicional com duas
        chamadas juntas, a volta); e2e no Chromium a 390 px com axe (`e2e/idioma-pais.spec.ts`, mais pos-compra,
        onboarding e journey): verdes. Revisão independente do código: 9 achados, 7 corrigidos no `3ba0577`; ficaram
        para depois a ficha no painel e a conferência da roda de países num iPhone de verdade.
+     - **GitHub (run 46933492571 do CI, 46933926030 do `imagens-vps`):** as três imagens `sha-3ba0577` publicadas;
+       `gate`, `audit` e o e2e do login só com e-mail verdes. O e2e completo (Chromium + WebKit, cerca de 1 h 40)
+       ainda rodava às 18:05 UTC. Linha de base: na `280a1d7` ele já falhava em 10 testes (6 de
+       `mensagens-midia.spec.ts` e 4 de `mobile-audit.spec.ts`); a conferir se são os mesmos 10 e se o
+       `idioma-pais.spec.ts` passa também no WebKit.
      - **Roteiro:** `crystal-em-casa/publicar-idioma-pais.md`. **Substitui o `publicar-enquete-reset.md`**: esta versão
        já traz as Enquetes de volta. Volta: chave em Desligado (só a tela) ou `sha-7e9de25` (a versão inteira).
      - **PRD:** continua fora do alcance (item 197). Esta parte foi feita pelo áudio, pela página do plano e pelo
