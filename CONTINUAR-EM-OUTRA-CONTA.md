@@ -3525,3 +3525,20 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        celular, porque vêm antes da escolha; "Outro país" cai na ficha neutra.
      - **Não mexi no artefato nem no plano:** as 25 tarefas vivem na outra sessão; mudar só a página daqui deixaria a
        página diferente do plano. Aguardando o dono dizer se atualizo a página ou se ele leva o ajuste à outra sessão.
+197. **02/12: o dono quer a "Crystal em Espanhol" FEITA NO APP, nesta sessão, "de acordo com o PRD e com o áudio".**
+     - **O PRD não está ao alcance daqui.** O plano de 30/11 (25 tarefas, 6 fases) foi escrito na conversa
+       "[APP][CRYSTAL]" de 30/11, que roda no computador do dono. Nenhuma branch do `crystal-web-chat` nem deste
+       repositório tem o PRD (última branch nova do app: 22/11). Daqui não dá para mandar mensagem àquela conversa
+       (ela não aparece como alcançável) nem ler pasta do computador (nenhuma pasta compartilhada).
+     - **Pedido ao dono:** anexar o arquivo do PRD e a lista de tarefas nesta conversa, ou pedir à outra conversa que
+       suba os dois para a branch `docs/prd-espanhol` do `crystal-web-chat`. E não executar as mesmas tarefas lá.
+     - **Fase 0 pronta:** a base do plano ("juntar Enquetes, envio sem código e silêncio") é a `painel/enquete-reset`
+       `280a1d75`. Criada a branch de trabalho **`painel/espanhol`** a partir dela (push feito).
+     - **Ajuste do áudio a aplicar na fase "País e idioma":** depois do login, conta nova escolhe o idioma e depois o
+       país; vem marcado com o palpite (país da compra, idioma do celular); só com o interruptor ligado; cliente de
+       hoje não vê tela nova. Decisões do dono ainda abertas no plano: quem lê como nativo, avisar a Letícia (o bloco
+       do espanhol entra na Crystal sem tocar no texto dela), checkout e disparos em espanhol.
+     - **Regras que seguem valendo:** nada é publicado sem o dono pedir; `apps/crystal` (a alma) só muda com o que o
+       PRD prevê e o dono autorizar.
+     - **Contêiner:** os worktrees antigos (`cw-*`) se perderam nos reinícios; o app foi clonado de novo em
+       `/home/user/crystal-web-chat`.
