@@ -9,6 +9,17 @@
 - **Substitui o roteiro `publicar-enquete-reset.md`:** esta versão já traz as Enquetes de volta. Não é preciso subir a
   `sha-2b645e9` antes.
 
+## Antes (técnica)
+
+- **Imagens prontas:** `imagens-vps` run 46933926030 (02/12, 18:05 UTC), com audit, build e push das 3 imagens.
+- **CI (run 46933492571):**
+  - audit, tipos, lint, testes (501 do pacote comum, 2.814 da API, 3.011 do web) e e2e do login só com e-mail: verdes;
+  - e2e completo: 493 passaram, 18 falharam, 58 pulados. **As 18 falhas são as mesmas da versão anterior**
+    (`sha-2b645e9`): 14 de mídia nas mensagens e 4 de layout. Nenhuma nova.
+- **A tela nova foi testada no Chrome** (painel e primeiro acesso, a 390 px). No Safari do iPhone, a conferência é a do
+  modo Teste, mais abaixo.
+- **Pode subir.**
+
 ## O que muda para o cliente
 
 - **Com a chave desligada (como sobe):** nada.

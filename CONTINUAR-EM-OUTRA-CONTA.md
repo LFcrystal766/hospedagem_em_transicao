@@ -3570,11 +3570,16 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        chamadas juntas, a volta); e2e no Chromium a 390 px com axe (`e2e/idioma-pais.spec.ts`, mais pos-compra,
        onboarding e journey): verdes. Revisão independente do código: 9 achados, 7 corrigidos no `3ba0577`; ficaram
        para depois a ficha no painel e a conferência da roda de países num iPhone de verdade.
-     - **GitHub (run 46933492571 do CI, 46933926030 do `imagens-vps`):** as três imagens `sha-3ba0577` publicadas;
-       `gate`, `audit` e o e2e do login só com e-mail verdes. O e2e completo (Chromium + WebKit, cerca de 1 h 40)
-       ainda rodava às 18:05 UTC. Linha de base: na `280a1d7` ele já falhava em 10 testes (6 de
-       `mensagens-midia.spec.ts` e 4 de `mobile-audit.spec.ts`); a conferir se são os mesmos 10 e se o
-       `idioma-pais.spec.ts` passa também no WebKit.
+     - **GitHub (run 46933492571 do CI, 46933926030 do `imagens-vps`), fechado em 02/12 às 18:57 UTC:**
+       - as três imagens `sha-3ba0577` publicadas; `gate`, `audit` e o e2e do login só com e-mail verdes;
+       - e2e completo (1 h 28): **493 passaram, 18 falharam, 58 pulados**. Na base (`280a1d7`, run 44755879022) eram
+         490, 18 e 58. As 18 falhas são as mesmas, uma a uma: 14 de `mensagens-midia.spec.ts` (Chromium, iPhone 15 e
+         Android) e 4 de `mobile-audit.spec.ts`. Nenhuma falha nova; os 3 a mais são os do `idioma-pais.spec.ts`;
+       - **correção de uma conta minha:** às 18:05 escrevi "10 falhas na base". Eram 18: a lista que li estava
+         cortada. O resultado não muda (as mesmas nos dois lados);
+       - **o `idioma-pais.spec.ts` rodou só no Chromium.** O WebKit do CI roda uma lista fixa de arquivos
+         (`SPECS_DO_WEBKIT`) e ele não está nela. As telas vizinhas no WebKit (`onda6-iphone`, `mobile-audit`)
+         passaram com a tela de início já alterada. A conferência no Safari fica para o iPhone, no modo Teste.
      - **Roteiro:** `crystal-em-casa/publicar-idioma-pais.md`. **Substitui o `publicar-enquete-reset.md`**: esta versão
        já traz as Enquetes de volta. Volta: chave em Desligado (só a tela) ou `sha-7e9de25` (a versão inteira).
      - **PRD:** continua fora do alcance (item 197). Esta parte foi feita pelo áudio, pela página do plano e pelo
