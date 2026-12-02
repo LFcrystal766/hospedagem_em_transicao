@@ -3510,3 +3510,18 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      mão em 01/12/2026 a pedido da equipe"); login `liberado = true`. Nome gravado: só o primeiro nome tirado do
      e-mail, porque o suporte não mandou o nome; dá para corrigir na ficha. Sem referência de transação, então um
      reembolso no PayPal NÃO corta sozinho: é à mão. O PayPal não passa pelo nosso n8n (só a Assiny).
+196. **01–02/12: áudio do dono sobre o plano "Crystal em Espanhol" (plano de outra sessão, de 30/11).**
+     - O dono mandou um áudio de 30 s e o link do artefato do plano (não registrar o link aqui: o repositório é
+       público e o artefato abre para quem tem o link).
+     - **Áudio (transcrito aqui com faster-whisper, modelo small):** a ideia é que, ao entrar no app e fazer o login, a
+       pessoa escolha o idioma que fala e, em seguida, o país onde mora; assim o app sabe como falar com ela. "É a
+       maneira mais coerente."
+     - **O plano de 30/11 diz outra coisa:** o país vem sozinho da compra (já no ar desde 30/11), o idioma das telas
+       sai do país e do idioma do celular, e a escolha manual fica só em "Idioma" no perfil.
+     - **Avaliação entregue:** a ideia é boa e mais segura que adivinhar (só 12 % da base tem país; brasileiro morando
+       fora; quem compra de um país e mora em outro). Proposta: pergunta em 2 toques no primeiro acesso, já vindo
+       marcada com o palpite (país da compra, idioma do celular); só para conta nova e só com o interruptor ligado,
+       para o cliente brasileiro de hoje não ver nada novo; tela de login e e-mail do código seguem o idioma do
+       celular, porque vêm antes da escolha; "Outro país" cai na ficha neutra.
+     - **Não mexi no artefato nem no plano:** as 25 tarefas vivem na outra sessão; mudar só a página daqui deixaria a
+       página diferente do plano. Aguardando o dono dizer se atualizo a página ou se ele leva o ajuste à outra sessão.
