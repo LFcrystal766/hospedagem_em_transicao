@@ -1,6 +1,6 @@
 # Publicar: idioma e país no primeiro acesso + Enquetes de volta (02/12/2026)
 
-- **Versão:** branch `painel/espanhol`, imagem **`sha-TAG_AQUI`**.
+- **Versão:** branch `painel/espanhol`, imagem **`sha-3ba0577`** (commit `3ba0577`).
 - **Pedido do dono (01–02/12):** quem entra no app pela primeira vez escolhe o idioma que fala e, em seguida, o país
   onde mora. Quem já está no app segue em português e não vê nada novo.
 - **O que tem:**
@@ -15,7 +15,8 @@
 - **Com a chave ligada:**
   - o cliente que abre o app pela primeira vez vê, logo depois de entrar, "Escolha o seu idioma" (Português ou
     Español) e depois "Em que país você mora?";
-  - o país da compra já vem marcado, quando a base sabe; o cliente pode trocar;
+  - o país da compra já vem marcado, quando a base sabe; o cliente pode trocar. Sem ele, a lista abre em "Escolha o
+    país" (o idioma do celular não marca país: celular em inglês na Argentina marcaria Estados Unidos);
   - depois da escolha, o app segue como hoje (início, tutorial, perfil);
   - quem já tinha aberto o app antes de a chave ligar nunca vê a tela.
 - **O que ainda NÃO muda:** as telas do app e a Crystal continuam em português para todos. A escolha fica guardada na
@@ -25,7 +26,10 @@
 
 - **Uma migração nova, só aditiva:** `yip1_01_idioma_pais`. Quatro colunas vazias em `users` (`idioma`, `pais`,
   `idioma_pais_pedido_em`, `idioma_pais_em`). Nenhuma linha existente muda.
-- O `app-subir` aplica a migração sozinho. Por isso o **backup vem antes**.
+- O `app-subir` aplica a migração sozinho. Por isso o **backup vem antes**, e só depois de o backup terminar.
+  - A migração espera no máximo 5 segundos pela tabela de contas. Se algo a estiver segurando (um backup ainda
+    rodando), ela falha inteira e nada muda. Se o `app-subir` parar com erro de migração, **pare** e mande a saída
+    para o Claude.
 - **Supabase:** nada a aplicar. A tela lê o país da compra pela função `app_cliente_local`, que já existe desde 30/11.
 
 ## Subir (no terminal da VPS, um por vez)
@@ -55,7 +59,7 @@ primeiro comando mostrar menos de 8 GB livres, **pare** e mande a saída para o 
 ```bash
 df -h /
 bash bootstrap-vps.sh backup
-REF=97b5ad29d2b998163bc31654cbc2c00aa8017d7e bash bootstrap-vps.sh app-subir sha-TAG_AQUI
+REF=97b5ad29d2b998163bc31654cbc2c00aa8017d7e bash bootstrap-vps.sh app-subir sha-3ba0577
 ```
 
 **3. Passo da memória (sempre, depois de cada `app-subir`).**
@@ -77,7 +81,7 @@ docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U cry
 ```
 
 - **Certo:**
-  - os três serviços em `sha-TAG_AQUI`;
+  - os três serviços em `sha-3ba0577`;
   - `"cpf":false` na linha do `curl`;
   - a última consulta responde sem erro, com `com_idioma` em `0` (a coluna existe e está vazia).
 
@@ -88,9 +92,17 @@ Em **Configurações › Produto › Idioma e país no primeiro acesso**. São t
 1. **Desligado** (como sobe): ninguém vê a tela.
 2. **Teste (só a equipe):** cada conta da equipe vê a tela uma vez, ao abrir o app (o endereço do app, não o painel).
    Cliente nenhum vê. Use para conferir no iPhone.
-3. **Ligado:** o cliente que entra pela primeira vez passa a ver. Vale na hora, sem reiniciar nada.
+3. **Ligado:** o cliente que entra pela primeira vez passa a ver. Vale na hora, sem reiniciar nada. O painel pede a
+   palavra LIGAR e o código por e-mail. Teste e Desligado gravam direto.
 
 - **Ordem sugerida:** Teste → conferir no iPhone → Ligado.
+- **Antes de ligar, uma conta (VPS, só leitura).** Quem criou a conta antes de 15/10, nunca viu o tutorial e não
+  voltou ao app desde então conta como primeiro acesso: se voltar com a chave ligada, vê a tela. O comando abaixo diz
+  quantos são. Se o número incomodar, mande para o Claude antes de ligar:
+
+  ```bash
+  docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U crystal -d crystal_web_chat -c "select count(*) from users where role = 'user' and not review and last_seen_at is null and tutorial_home_at is null and created_at < '2026-10-15';"
+  ```
 - **Para desligar:** volte a chave para Desligado. A tela some para todos na próxima abertura do app. As escolhas já
   feitas ficam guardadas.
 
@@ -100,6 +112,8 @@ Em **Configurações › Produto › Idioma e país no primeiro acesso**. São t
 2. **Configurações › Produto:** o campo "Idioma e país no primeiro acesso" aparece, em Desligado.
 3. **Em Teste, abrindo o app com a conta da equipe:** aparece "Escolha o seu idioma"; depois de escolher o país, entra
    no início normal; fechando e abrindo de novo, a tela não volta.
+   - No iPhone, confira a lista de países: abrir, rolar, escolher o primeiro da lista (Argentina) e tocar em OK. O
+     teste automático roda no Chrome; a roda do iPhone só dá para conferir no aparelho.
 4. **Depois de Ligado:** uma compra nova, no primeiro acesso, vê a tela.
 
 ## Ver as escolhas (VPS, só leitura)
@@ -116,3 +130,6 @@ docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U cry
 - **A versão inteira, para a `sha-7e9de25`** (fica sem as Enquetes e sem a tela):
   `REF=97b5ad2… bash bootstrap-vps.sh app-subir sha-7e9de25` e o passo da memória.
 - **Sem volta de banco:** as quatro colunas novas podem ficar; a versão anterior não as lê.
+  - **Nunca tirar as colunas com esta versão no ar.** Ela lê as quatro em toda conta: sem elas, todo mundo cai em
+    erro. Se um dia for preciso tirar, a ordem está no arquivo da migração (primeiro a versão anterior nos três
+    serviços, depois as colunas).

@@ -3542,3 +3542,41 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        PRD prevê e o dono autorizar.
      - **Contêiner:** os worktrees antigos (`cw-*`) se perderam nos reinícios; o app foi clonado de novo em
        `/home/user/crystal-web-chat`.
+198. **02/12: FEITO no app o primeiro acesso com idioma e país. Versão `sha-3ba0577`, branch `painel/espanhol`.**
+     - **Pedido do dono (02/12):** "aos que já estão segue como está em português e aos que não estão precisa ter isso
+       no primeiro acesso". Do áudio: depois do login, a pessoa escolhe o idioma que fala e, em seguida, o país onde
+       mora.
+     - **O que entrou (6 commits sobre a `280a1d75`, que é a `sha-2b645e9`):**
+       - migração aditiva `yip1_01_idioma_pais`: `users.idioma` (`pt`/`es`), `users.pais` (ISO de duas letras; `ZZ` =
+         outro país), `idioma_pais_pedido_em`, `idioma_pais_em`. As quatro ficam fora do `UserRecord`;
+       - chave `op_idioma_pais` em Configurações › Produto, três posições: Desligado (como sobe), Teste (só a equipe
+         vê, uma vez por conta) e Ligado (pede LIGAR e o código);
+       - API: `GET /me` devolve `idioma_pais_pendente`; `GET` e `PUT /me/idioma-pais` (404 com a chave desligada;
+         30 pedidos por conta a cada 10 minutos);
+       - web: `components/primeiro-acesso/EscolhaIdiomaPais.tsx`, antes do início e do tutorial. Primeira parte nos
+         dois idiomas; segunda no idioma escolhido. 19 países em destaque (os 15 do plano + BR, PT, ES, US), o resto
+         pelo nome que o aparelho sabe, e "Outro país";
+       - o país da compra vem marcado quando o Supabase sabe (`app_cliente_local`, só leitura, feita pela outra
+         sessão em 30/11). O idioma do celular NÃO marca país (ajuste da revisão: celular em inglês marcaria EUA);
+       - a cópia dos dados da LGPD (`/me/export`) passou a trazer idioma e país.
+     - **Quem é "primeiro acesso":** cliente que o app nunca viu (`last_seen_at` vazio) e que não viu o tutorial, no
+       momento do primeiro `/me` com a chave Ligada. Aí a conta ganha `idioma_pais_pedido_em` e a tela aparece até a
+       resposta. Quem já tinha aberto o app nunca ganha o pedido. Quem ganhou o pedido e passou do tutorial com a
+       chave desligada não é perguntado quando ela religa.
+     - **O que NÃO entrou (fases seguintes do plano, dependem do PRD):** telas em espanhol (~460 textos), a Crystal
+       respondendo em espanhol (mexe em `apps/crystal`, só com autorização), fichas por país, "Idioma" no perfil para
+       trocar depois, idioma e país na ficha do cliente no painel (hoje só por consulta na VPS, no roteiro).
+     - **Conferido aqui:** lint; tipos dos 4 pacotes; 501 testes do pacote comum; API e web completos (ver o fim deste
+       item); 6 testes num Postgres 16 de verdade (migração num banco vazio, checks, pedido condicional com duas
+       chamadas juntas, a volta); e2e no Chromium a 390 px com axe (`e2e/idioma-pais.spec.ts`, mais pos-compra,
+       onboarding e journey): verdes. Revisão independente do código: 9 achados, 7 corrigidos no `3ba0577`; ficaram
+       para depois a ficha no painel e a conferência da roda de países num iPhone de verdade.
+     - **Roteiro:** `crystal-em-casa/publicar-idioma-pais.md`. **Substitui o `publicar-enquete-reset.md`**: esta versão
+       já traz as Enquetes de volta. Volta: chave em Desligado (só a tela) ou `sha-7e9de25` (a versão inteira).
+     - **PRD:** continua fora do alcance (item 197). Esta parte foi feita pelo áudio, pela página do plano e pelo
+       pedido de 02/12. Para as fases seguintes, o dono precisa anexar o PRD ou pedir à outra conversa que suba para a
+       branch `docs/prd-espanhol`. A outra conversa não deve refazer esta parte: avisar que está na `painel/espanhol`.
+     - **Ferramentas neste contêiner:** o Playwright do app (1.62.1) pede o Chromium 1234; o que existe é o 1243.
+       Atalho: links `chromium-1234` e `chromium_headless_shell-1234` em `<scratchpad>/pw-browsers` apontando para
+       `/opt/pw-browsers/*-1243`, e `UX_SCRATCH=<scratchpad>` no `gate.sh`. Postgres 16 local:
+       `/usr/lib/postgresql/16/bin`, rodando como o usuário `postgres` numa pasta em `/var/tmp`.
