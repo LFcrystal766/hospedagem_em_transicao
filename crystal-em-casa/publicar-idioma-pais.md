@@ -1,0 +1,118 @@
+# Publicar: idioma e país no primeiro acesso + Enquetes de volta (02/12/2026)
+
+- **Versão:** branch `painel/espanhol`, imagem **`sha-TAG_AQUI`**.
+- **Pedido do dono (01–02/12):** quem entra no app pela primeira vez escolhe o idioma que fala e, em seguida, o país
+  onde mora. Quem já está no app segue em português e não vê nada novo.
+- **O que tem:**
+  - tudo da `sha-2b645e9` (Enquetes, enviar Mensagem sem código por e-mail, /reset, formulário depois da compra);
+  - a tela nova de idioma e país, **desligada de fábrica**.
+- **Substitui o roteiro `publicar-enquete-reset.md`:** esta versão já traz as Enquetes de volta. Não é preciso subir a
+  `sha-2b645e9` antes.
+
+## O que muda para o cliente
+
+- **Com a chave desligada (como sobe):** nada.
+- **Com a chave ligada:**
+  - o cliente que abre o app pela primeira vez vê, logo depois de entrar, "Escolha o seu idioma" (Português ou
+    Español) e depois "Em que país você mora?";
+  - o país da compra já vem marcado, quando a base sabe; o cliente pode trocar;
+  - depois da escolha, o app segue como hoje (início, tutorial, perfil);
+  - quem já tinha aberto o app antes de a chave ligar nunca vê a tela.
+- **O que ainda NÃO muda:** as telas do app e a Crystal continuam em português para todos. A escolha fica guardada na
+  conta. Telas em espanhol e a Crystal respondendo em espanhol são as fases seguintes do plano "Crystal em Espanhol".
+
+## Banco
+
+- **Uma migração nova, só aditiva:** `yip1_01_idioma_pais`. Quatro colunas vazias em `users` (`idioma`, `pais`,
+  `idioma_pais_pedido_em`, `idioma_pais_em`). Nenhuma linha existente muda.
+- O `app-subir` aplica a migração sozinho. Por isso o **backup vem antes**.
+- **Supabase:** nada a aplicar. A tela lê o país da compra pela função `app_cliente_local`, que já existe desde 30/11.
+
+## Subir (no terminal da VPS, um por vez)
+
+**0. Conferir o que está no ar.** Têm de aparecer os três serviços em `sha-7e9de25`. Se aparecer outra tag em qualquer
+um deles, **pare** e mande a saída para o Claude:
+
+```bash
+cd /root
+bash bootstrap-vps.sh app-status
+```
+
+**1. Superadmin com a lista inteira.** Em 20/11 a lista ficou só com a `marketing@`. Grave os três e-mails, separados
+por vírgula e sem espaço: o da Letícia, o de equipe do Luiz e o da `marketing@`. O e-mail de equipe do Luiz não fica
+neste repositório, que é público: está na conversa com o Claude.
+
+```bash
+bash bootstrap-vps.sh app-definir SUPERADMIN_EMAILS
+grep '^SUPERADMIN_EMAILS=' /root/crystal/app/.externos
+```
+
+- Tem de aparecer a linha com os três.
+
+**2. Espaço em disco, backup e subida.** O disco estava em 92,6% em 28/11. O backup ocupa cerca de 3,6 GB: se o
+primeiro comando mostrar menos de 8 GB livres, **pare** e mande a saída para o Claude.
+
+```bash
+df -h /
+bash bootstrap-vps.sh backup
+REF=97b5ad29d2b998163bc31654cbc2c00aa8017d7e bash bootstrap-vps.sh app-subir sha-TAG_AQUI
+```
+
+**3. Passo da memória (sempre, depois de cada `app-subir`).**
+
+```bash
+docker service update --limit-cpu 1 --limit-memory 2560M --env-add NODE_OPTIONS=--max-old-space-size=2048 crystal_app_app_crystal
+docker service update --limit-memory 2048M --env-add NODE_OPTIONS=--max-old-space-size=1536 crystal_app_app_api
+docker service inspect crystal_app_app_crystal crystal_app_app_api --format '{{.Spec.Name}} {{.Spec.TaskTemplate.Resources.Limits.MemoryBytes}}'
+```
+
+- **Certo:** `crystal_app_app_crystal 2684354560` e `crystal_app_app_api 2147483648`.
+
+**4. Conferir.**
+
+```bash
+bash bootstrap-vps.sh app-status
+curl -s https://api.crystalnowpp.com.br/auth/modo
+docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U crystal -d crystal_web_chat -c "select count(*) as contas, count(idioma) as com_idioma from users;"
+```
+
+- **Certo:**
+  - os três serviços em `sha-TAG_AQUI`;
+  - `"cpf":false` na linha do `curl`;
+  - a última consulta responde sem erro, com `com_idioma` em `0` (a coluna existe e está vazia).
+
+## Ligar a tela (no painel, depois de subir)
+
+Em **Configurações › Produto › Idioma e país no primeiro acesso**. São três posições:
+
+1. **Desligado** (como sobe): ninguém vê a tela.
+2. **Teste (só a equipe):** cada conta da equipe vê a tela uma vez, ao abrir o app (o endereço do app, não o painel).
+   Cliente nenhum vê. Use para conferir no iPhone.
+3. **Ligado:** o cliente que entra pela primeira vez passa a ver. Vale na hora, sem reiniciar nada.
+
+- **Ordem sugerida:** Teste → conferir no iPhone → Ligado.
+- **Para desligar:** volte a chave para Desligado. A tela some para todos na próxima abertura do app. As escolhas já
+  feitas ficam guardadas.
+
+## Conferir depois (no celular)
+
+1. **Painel › Mensagens:** a seção Enquetes aparece, com as enquetes antigas e o placar.
+2. **Configurações › Produto:** o campo "Idioma e país no primeiro acesso" aparece, em Desligado.
+3. **Em Teste, abrindo o app com a conta da equipe:** aparece "Escolha o seu idioma"; depois de escolher o país, entra
+   no início normal; fechando e abrindo de novo, a tela não volta.
+4. **Depois de Ligado:** uma compra nova, no primeiro acesso, vê a tela.
+
+## Ver as escolhas (VPS, só leitura)
+
+```bash
+docker exec $(docker ps -qf name=crystal_app_app_postgres | head -1) psql -U crystal -d crystal_web_chat -c "select idioma, pais, count(*) from users where idioma_pais_em is not null group by 1, 2 order by 3 desc;"
+```
+
+- `ZZ` no país quer dizer "Outro país".
+
+## Volta
+
+- **Só a tela:** chave em Desligado, no painel. Não precisa de terminal.
+- **A versão inteira, para a `sha-7e9de25`** (fica sem as Enquetes e sem a tela):
+  `REF=97b5ad2… bash bootstrap-vps.sh app-subir sha-7e9de25` e o passo da memória.
+- **Sem volta de banco:** as quatro colunas novas podem ficar; a versão anterior não as lê.
