@@ -22,7 +22,7 @@
   - painel › Mensagens em celular estreito (360 px): as opções "Mensagem na conversa" e "Só notificação" não passam
     mais da tela;
   - início: o botão "Conversa" travado ganhou folga com a letra Grande.
-- **Imagens:** `imagens-vps` run 46977637989 (02/12, 21:50 UTC).
+- **Imagens:** `imagens-vps` run 46977637989 (02/12, 21:44 UTC).
 - **Conferido aqui:** lint; tipos; 501 testes do pacote comum, 2.816 da API e 3.016 do web; 6 testes num Postgres 16
   de verdade; no navegador, a tela de idioma no Chrome **e no motor do Safari (iPhone 15 simulado)**, os testes de mídia
   nos dois e os quatro de layout.
