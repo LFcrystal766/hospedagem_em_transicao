@@ -3589,3 +3589,23 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        Atalho: links `chromium-1234` e `chromium_headless_shell-1234` em `<scratchpad>/pw-browsers` apontando para
        `/opt/pw-browsers/*-1243`, e `UX_SCRATCH=<scratchpad>` no `gate.sh`. Postgres 16 local:
        `/usr/lib/postgresql/16/bin`, rodando como o usuário `postgres` numa pasta em `/var/tmp`.
+199. **02/12 (noite): o dono perguntou se todas as falhas vistas foram corrigidas. Resposta: não, todas não.**
+     - **Revisão da tela de idioma e país (correção da conta do item 198):** foram 13 pontos (9 confirmados e 4
+       suspeitas), não 9. Corrigidos 10. Abertos 3:
+       - idioma e país não aparecem na ficha do cliente no painel;
+       - a roda de países do iPhone (iOS 14–15) só dá para conferir no aparelho, no modo Teste;
+       - conta criada antes de 15/10 que nunca viu o tutorial e não voltou conta como primeiro acesso (o roteiro tem a
+         consulta que diz quantas são; sem correção no código).
+     - **As 18 falhas antigas do e2e do GitHub continuam.** Não são desta versão (iguais na `280a1d7`). Pelo log do run
+       46933492571:
+       - 14 de `mensagens-midia.spec.ts`: a API recusa o arquivo de teste (415 "não é OPUS, M4A nem MP3"; 400 "não é
+         MP4") e, por consequência, a bolha não aparece; há também um 429 no meio. **Causa não investigada:** pode ser
+         o ambiente do GitHub (arquivo de teste ou ferramenta de leitura de mídia) ou defeito de verdade no envio de
+         áudio e vídeo pelo painel. Conferir primeiro se o envio de áudio e vídeo funciona em produção;
+       - 4 de `mobile-audit.spec.ts`: `/equipe/mensagens` a 360 px com conteúdo fora da tela (admin, suporte e
+         técnico) e o rótulo "Conversa" a 375 px com letra grande. Layout, já estava na lista de pendências.
+     - **Correções antigas que dependem de comando na VPS e seguem sem confirmação:** religar as contas desligadas por
+       cancelamento e o cliente do Combo da Black (`religar-cancelamentos.md`); os três e-mails de superadmin e o
+       passo da memória (entram na subida da `sha-3ba0577`); disco em 92,6%.
+     - **GitHub:** o limite de chamadas da API por hora estourou nesta sessão às ~19:40 UTC; esperar antes de novas
+       consultas.
