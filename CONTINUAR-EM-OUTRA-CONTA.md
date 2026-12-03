@@ -3655,3 +3655,14 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        **É o primeiro CI inteiro verde desde 12/11.** A `sha-0b9a409` PODE SUBIR.
      - **Ferramentas:** WebKit local montado com `ux-harness/webkit-local.sh <worktree>` (baixou sem bloqueio);
        para rodar: `PLAYWRIGHT_BROWSERS_PATH=<scratchpad>/pw-browsers E2E_WEBKIT=1 … playwright test --project=iphone15`.
+202. **03/12: o dono perguntou por que 58 testes do e2e do CI aparecem como pulados.** Contados no log do run
+     46977621953 (os mesmos 58 de antes; pular é decisão escrita no próprio teste, não falha):
+     - **43 rodam, só que em outro aparelho.** O mesmo arquivo roda em três aparelhos simulados (Chromium, iPhone 15 e
+       Android) e cada teste é de um só: `mensagens-midia` 38, `enquete` 2, e 3 de `notificacao-abre-conversa` no
+       iPhone 15 (usam um recurso que só o Chromium tem; rodam no Chromium e no Android).
+     - **8 não são teste:** `capturas-*` só tiram fotos de tela quando alguém pede (`CAPTURAS_DIR`, `CAPTURAS_DOSSIES`).
+     - **7 são testes de verdade que o CI nunca roda:**
+       - 6 de `alma.spec.ts`: precisam da Crystal de verdade (`E2E_ALMA_REAL=1`), com chave do modelo e custo;
+       - 1 de `mensagens-chatwoot.spec.ts`: só com `E2E_CHAT_TRANSPORT=chatwoot`. **Produção roda nesse modo.**
+     - **Proposta ao dono:** ligar o do Chatwoot no CI (o e2e já sobe um Chatwoot falso) e rodar os 6 da alma à mão
+       antes de cada mudança na Crystal. Nada feito ainda.
