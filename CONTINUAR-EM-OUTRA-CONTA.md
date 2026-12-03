@@ -3666,3 +3666,16 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        - 1 de `mensagens-chatwoot.spec.ts`: só com `E2E_CHAT_TRANSPORT=chatwoot`. **Produção roda nesse modo.**
      - **Proposta ao dono:** ligar o do Chatwoot no CI (o e2e já sobe um Chatwoot falso) e rodar os 6 da alma à mão
        antes de cada mudança na Crystal. Nada feito ainda.
+203. **03/12: suporte perguntou por dois clientes que "não aparecem" no painel (Rafael e Hudson).** Nada mudado.
+     - **Rafael** (`raf***@gmail.com`): compra de 29/11 ("CRYSTAL - Recuperação", R$ 297, ativa) em `crystal_compras`;
+       login pelo e-mail responde `liberado = true`. Não aparece em Clientes porque nunca entrou no app (a conta
+       nasce no primeiro login) e não aparece na Base porque a busca do painel não lê `crystal_compras`.
+     - **Hudson** (`hud***@gmail.com`): cliente da base antiga desde 07/07, assinatura anual ativa até 07/08/2027;
+       `liberado = true`. Aparece só na Base pelo mesmo motivo: nunca entrou no app. "Pegar código de acesso" fica
+       na ficha, e ficha só existe depois do primeiro login.
+     - **Caminho dos dois:** no app, "Primeiro acesso: criar senha" com o e-mail da compra; o código chega nesse
+       e-mail. Se não chegar, conferir se o e-mail cadastrado é o que o cliente usa (o do Hudson tem uma letra a
+       mais em relação ao nome: pode ser erro de digitação). Com o e-mail certo, a troca é
+       `app_aluno_trocar_email(<id>, <e-mail>)`, como no item 200.
+     - **Melhoria que resolve os dois casos (e o do item 200):** a busca do painel ler também `crystal_compras`, e o
+       suporte poder gerar o código de acesso e trocar o e-mail de quem ainda não entrou no app. Proposta, não feita.
