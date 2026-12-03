@@ -3697,3 +3697,18 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        espaço antes de começar; o `backup` avisar quando o espaço livre for menor que o tamanho do último dump.
      - **Risco enquanto estiver cheio:** o Postgres do app grava no mesmo disco; sem espaço, mensagens e logins
        podem falhar. Liberar espaço é a prioridade, antes de qualquer subida.
+205. **03/12 (19:28 UTC): disco liberado e backup completo; o `app-subir sha-0b9a409` AINDA para em "não baixou".**
+     - **Feito pelo dono:** apagou os `crystal_web_chat-*.sql.gz` com mais de 3 dias. Disco: de 193 GB usados (530 MB
+       livres, 100%) para 146 GB usados (**48 GB livres, 76%**). `/auth/modo` respondeu certo. O `backup` rodou de
+       novo e fechou completo, com os quatro arquivos no R2 (inclusive o `crystal_web_chat` de 3,7 GB).
+     - **Correção do meu diagnóstico do item 204:** eu disse que o "não baixou" era o disco cheio. Com 48 GB livres o
+       erro continua, então a causa é outra (ou havia as duas).
+     - **Conferido daqui:** a imagem existe. O log do `imagens-vps` (run 46977637989, job "imagem api") mostra
+       `pushing manifest for ghcr.io/lfcrystal766/crystal-web-chat-api:sha-0b9a409@sha256:1547e11a…` concluído.
+     - **Falta o erro de verdade:** o `app-subir` roda `docker pull -q … >/dev/null 2>&1` e esconde a mensagem. Pedido
+       ao dono: rodar `docker pull ghcr.io/lfcrystal766/crystal-web-chat-api:sha-0b9a409` e colar a saída.
+     - **Hipótese mais provável:** a credencial do `ghcr.io` na VPS venceu (o último pull que funcionou foi em 20/11).
+       Se a saída disser `unauthorized` ou `denied`: `bash bootstrap-vps.sh app-ghcr`, com um token do GitHub com
+       `read:packages`, colado só no terminal (nunca no chat). Outra hipótese: o Docker ficou em mau estado depois do
+       disco cheio; aí a mensagem será outra e decide o próximo passo.
+     - **O app segue na versão anterior** (o `app-subir` para antes de trocar qualquer serviço).
