@@ -79,6 +79,17 @@ grep '^SUPERADMIN_EMAILS=' /root/crystal/app/.externos
 
 - Tem de aparecer a linha com os três.
 
+**2a. Se o disco estiver cheio (aconteceu em 03/12: o backup parou com "no space left on device" e o `app-subir`
+com "não baixou"), libere espaço antes.** Os backups do banco do app ficam 14 dias na VPS, cerca de 3,6 GB cada. A
+cópia de fora (R2) guarda os mesmos arquivos. O primeiro comando só lista o que sairia; o segundo apaga os com mais de
+3 dias; o terceiro mostra o espaço:
+
+```bash
+find /root/crystal/backups -maxdepth 1 -name 'crystal_web_chat-*.sql.gz' -mtime +3 | sort
+find /root/crystal/backups -maxdepth 1 -name 'crystal_web_chat-*.sql.gz' -mtime +3 -delete
+df -h /
+```
+
 **2. Espaço em disco, backup e subida.** O disco estava em 92,6% em 28/11. O backup ocupa cerca de 3,6 GB: se o
 primeiro comando mostrar menos de 8 GB livres, **pare** e mande a saída para o Claude.
 

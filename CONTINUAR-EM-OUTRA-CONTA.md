@@ -3679,3 +3679,21 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `app_aluno_trocar_email(<id>, <e-mail>)`, como no item 200.
      - **Melhoria que resolve os dois casos (e o do item 200):** a busca do painel ler também `crystal_compras`, e o
        suporte poder gerar o código de acesso e trocar o e-mail de quem ainda não entrou no app. Proposta, não feita.
+204. **03/12 (19:14 UTC): o dono foi subir a `sha-0b9a409` e o DISCO DA VPS ENCHEU. A subida NÃO aconteceu.**
+     - **O que a saída mostra:** o `backup` gravou os bancos (`crystal_web_chat` 3,7 GB, `crystal_agente` 442 MB) e, ao
+       cifrar a cópia do `crystal_web_chat` para o R2, o `age` parou com "no space left on device". Esse arquivo ficou
+       só na VPS; os outros três subiram. Em seguida o `app-subir sha-0b9a409` parou em "não baixou …-api:sha-0b9a409".
+     - **Causa da segunda falha:** disco cheio, não o GitHub. As imagens existem (run 46977637989). O script esconde
+       o erro do `docker pull` e sugere `app-ghcr`, que não é o caso.
+     - **Nada mudou no app:** o `app-subir` para antes de trocar qualquer serviço. Segue no ar a versão de antes.
+     - **Por que encheu:** 14 dias de `crystal_web_chat-*.sql.gz` na VPS (cerca de 3,6 GB cada, uns 50 GB) e o envio ao
+       R2 ainda faz uma cópia cifrada inteira em disco (`.envio.*`) antes de mandar. O disco já estava em 92,6% em
+       28/11 (itens 195 e 198). O passo `df -h /` do roteiro não foi rodado antes do backup.
+     - **Orientação dada (o dono roda):** ver `df -h /`; listar e apagar os `crystal_web_chat-*.sql.gz` locais com mais
+       de 3 dias (ficam os mais novos e a cópia do R2, que tem trava de 30 dias); conferir `df` de novo; rodar o
+       `backup` outra vez (para o de hoje subir ao R2); só então `app-subir sha-0b9a409`, passo da memória e conferir.
+     - **A corrigir no `bootstrap-vps.sh` (proposta, não feita):** guardar na VPS só 3 dias do dump grande; cifrar e
+       enviar ao R2 sem cópia inteira em disco; o `app-subir` mostrar o erro real do `docker pull` e conferir o
+       espaço antes de começar; o `backup` avisar quando o espaço livre for menor que o tamanho do último dump.
+     - **Risco enquanto estiver cheio:** o Postgres do app grava no mesmo disco; sem espaço, mensagens e logins
+       podem falhar. Liberar espaço é a prioridade, antes de qualquer subida.
