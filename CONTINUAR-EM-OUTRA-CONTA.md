@@ -3712,3 +3712,11 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `read:packages`, colado só no terminal (nunca no chat). Outra hipótese: o Docker ficou em mau estado depois do
        disco cheio; aí a mensagem será outra e decide o próximo passo.
      - **O app segue na versão anterior** (o `app-subir` para antes de trocar qualquer serviço).
+206. **03/12: causa do "não baixou" confirmada.** `docker pull …-api:sha-0b9a409` na VPS respondeu
+     `Error response from daemon: error from registry: denied`. A credencial do `ghcr.io` guardada na VPS não vale
+     mais (token vencido ou revogado). Não é o disco nem o Docker.
+     - **Conserto (o dono roda):** gerar no GitHub um token clássico só com `read:packages`, com a conta dona das
+       imagens; `bash bootstrap-vps.sh app-ghcr` (Enter no usuário, colar o token no terminal); repetir o
+       `docker pull` para conferir; depois `app-subir sha-0b9a409`, passo da memória e conferência.
+     - **Segredo:** o token nunca vem para o chat nem para o repositório. Guardar no Bitwarden com a data de validade.
+     - **A corrigir no `bootstrap-vps.sh` (junto com o item 204):** o `app-subir` mostrar a mensagem do registro.
