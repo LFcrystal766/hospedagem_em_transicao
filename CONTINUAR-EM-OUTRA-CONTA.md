@@ -3720,3 +3720,8 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `docker pull` para conferir; depois `app-subir sha-0b9a409`, passo da memória e conferência.
      - **Segredo:** o token nunca vem para o chat nem para o repositório. Guardar no Bitwarden com a data de validade.
      - **A corrigir no `bootstrap-vps.sh` (junto com o item 204):** o `app-subir` mostrar a mensagem do registro.
+     - **Depois (03/12, mais tarde):** o dono mandou de novo o `docker pull` com `denied`, sem dizer se o `app-ghcr`
+       rodou nem o que ele respondeu. Perguntado. Se rodou e o login deu ok, as causas prováveis são: token do tipo
+       novo (`github_pat_…`, "fine-grained"), que o `ghcr.io` não aceita (tem de ser clássico, `ghp_…`); token sem
+       `read:packages`; ou token gerado em outra conta do GitHub, sem acesso às imagens. Teste que separa credencial
+       de imagem: `docker pull ghcr.io/lfcrystal766/crystal-web-chat-api:sha-7e9de25` (a que está no ar).
