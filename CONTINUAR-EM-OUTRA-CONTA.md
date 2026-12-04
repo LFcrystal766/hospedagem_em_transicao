@@ -3789,3 +3789,30 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        vez por semana. Conserto: mudar a guarda local no `bootstrap-vps.sh` (itens 204 e 206).
      - **O que o conector NÃO mostra:** os serviços (a VPS usa Swarm; a lista de projetos Docker veio vazia), os logs
        e a credencial do `ghcr.io`. O `denied` do item 206 continua dependendo do token novo, pelo terminal.
+210. **04/12: saída da VPS (`ls` dos backups e `backup-conferir`) e a causa do disco: o backup grande NUNCA sai da VPS.**
+     - **`/root/crystal/backups` tem 99 GB.** Dois completos das fotos e anexos (`crystal_uploads-…-completo`): 26 GB
+       (02/12) e 22 GB (22/11). Oito dumps do banco do app de 3,7 GB (quatro só de 03/12: o das 03:30 e três manuais).
+       Diferenciais de 2 a 3 GB de novembro.
+     - **Causa confirmada no script** (`fora_enviar`, versão `97b5ad2` que roda na VPS): o envio ao R2 é um PUT só e o
+       script **recusa arquivo acima de 4,9 GB** ("grande demais… Ficou só na VPS"). Antes disso ele ainda cifra o
+       arquivo inteiro numa cópia temporária, que é o que estourou o disco.
+     - **Efeito:** os completos semanais das fotos e anexos não vão para fora **pelo menos desde 08/11**. Métricas do
+       mês (Hostinger): nos dias de completo (08/11, 15/11, 22/11, 02/12) o disco sobe de 11 a 26 GB e a saída de rede
+       do dia fica em 5 a 9 GB. No R2 só há os diferenciais, que **não restauram nada sem o completo**. Hoje as fotos,
+       áudios e vídeos enviados no app só existem no disco da VPS. Os bancos estão fora, completos, todo dia.
+     - **Próximo a quebrar:** o dump do banco do app tem 3,7 GB e o limite é 4,9 GB. Quando passar, o backup do banco
+       também para de sair, com a mesma mensagem que ninguém lê (o cron das 03:30 não avisa ninguém).
+     - **Domingo 06/12 às 03:30 há completo novo** (26 GB, mais 26 GB de cópia temporária antes da recusa): com os
+       ~44 GB livres de hoje menos três noites, o disco encheria de novo. **Mitigação passada ao dono (apagar o que
+       sobra na VPS):** os dois dumps manuais de 03/12 (18:42 e 19:14), os dumps de 30/11 a 02/12 (estão no R2), e
+       toda a cadeia antiga das fotos (`crystal_uploads-202611*` e o diferencial de 01/12), que o completo de 02/12
+       substitui. Libera perto de 58 GB.
+     - **Conserto a fazer no `bootstrap-vps.sh` (próximo trabalho, nada feito ainda):** enviar arquivo grande em
+       partes de 4 GB (cifra em fluxo, uma parte em disco por vez); guardar na VPS 3 dias do dump grande e só o
+       completo mais novo das fotos; conferir espaço antes de começar; `backup-conferir` mostrar o último completo de
+       cada tipo no R2; `app-subir` mostrar o erro do `docker pull`; o cron avisar quando o backup fecha INCOMPLETO.
+       **Atenção:** a VPS roda o script do commit `97b5ad2` (3.438 linhas); o do topo da branch é o da revisão de
+       24/10 (4.582 linhas), nunca publicado. Decidir se o conserto sai como remendo sobre o `97b5ad2` ou junto com a
+       publicação da versão de 24/10 (README › "Revisão de segurança de 24/10").
+     - **O `backup-conferir` de hoje:** 600 objetos no R2; último de 04/12 03:38 (bancos e diferenciais). Confere com
+       as métricas: 5,2 GB de saída às 04h.
