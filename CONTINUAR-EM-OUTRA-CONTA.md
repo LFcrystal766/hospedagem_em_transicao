@@ -3725,3 +3725,13 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        novo (`github_pat_…`, "fine-grained"), que o `ghcr.io` não aceita (tem de ser clássico, `ghp_…`); token sem
        `read:packages`; ou token gerado em outra conta do GitHub, sem acesso às imagens. Teste que separa credencial
        de imagem: `docker pull ghcr.io/lfcrystal766/crystal-web-chat-api:sha-7e9de25` (a que está no ar).
+207. **04/12: suporte pediu "libera a Crystal para esse" (`pep***@gmail.com`), só com o e-mail.**
+     - **Antes:** o e-mail não existia em `crystal_compras` nem na base antiga, e não achei e-mail parecido.
+     - **Feito (Supabase):** `app_aluno_corrigir_cadastro('liberar_manual', null, {email, nome})` → `liberado`. Uma
+       linha "Liberação manual", ativa; o login pelo e-mail responde `liberado = true`. A primeira chamada caiu em
+       "Bad Gateway" do conector; conferi que nada tinha sido gravado antes de repetir (uma linha só).
+     - **Nome:** a função exige um nome e o pedido não trouxe. Gravei o provisório "Cliente". Trocar quando o suporte
+       mandar o nome (`corrigir`, com o id da linha).
+     - **Sem transação ligada:** como não há compra registrada neste e-mail, um reembolso feito em outro e-mail não
+       corta este acesso. Se ele comprou com outro e-mail, vale juntar (avisado ao dono).
+     - **Como entra:** no app, "Primeiro acesso: criar senha" com este e-mail.
