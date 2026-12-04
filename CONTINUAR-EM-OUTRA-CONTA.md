@@ -3735,3 +3735,40 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Sem transação ligada:** como não há compra registrada neste e-mail, um reembolso feito em outro e-mail não
        corta este acesso. Se ele comprou com outro e-mail, vale juntar (avisado ao dono).
      - **Como entra:** no app, "Primeiro acesso: criar senha" com este e-mail.
+208. **04/12 (~12:45 UTC): revisão geral das integrações, a pedido do dono ("veja o que está sem integração").**
+     - **Como foi feita:** daqui, só leitura: endereços públicos, Supabase (dados, rotinas, registros das últimas
+       24 h, avisos de segurança), n8n (lista de fluxos), DNS e GitHub. **Sem acesso:** a VPS (o conector da Hostinger
+       pediu login de novo), o histórico de execuções do n8n e a tela Integrações do painel.
+     - **Funcionando (conferido):**
+       - endereços: `app.`, `api.` (`/auth/modo` certo), `atendimento.`, `editor.`, site e `server.` respondem;
+         `painel.` responde 403, que é o esperado (só IPs liberados);
+       - Assiny → n8n → Supabase: 63 eventos em 24 h, último `approved_purchase` às 11:48 UTC; 39 compras em 03/12 e
+         9 em 04/12 até a hora da conferência; em 7 dias, 242 liberações, 44 bloqueios e 79 cancelamentos;
+       - app ↔ Supabase em 24 h, tudo com resposta 200 e nenhum erro: login (929), memória lida (1.450) e gravada
+         (906), formulário depois da compra (144, a cada 10 min), silêncio do WhatsApp (459), histórico do WhatsApp
+         (36). `crystal_memoria_unica`: 380 clientes atualizados em 24 h;
+       - base de conhecimento: a Crystal lê a base inteira a cada 10 min (`app_conhecimento_listar`, 144) e quase não
+         busca por turno (39 buscas em 24 h). É o desenho do Motor 2.0 (`regras.ts`, camada A), não defeito;
+       - país da compra: rotina de minuto em minuto sem falha; 92 de 130 compras de 3 dias com país; nada preso;
+       - fim do período pago: 231 cancelados com data futura (a primeira em 24/02/2027), nenhum vencido;
+       - e-mail: DKIM do Resend e SPF do `send.` no ar; NS no Cloudflare; `api.`/`app.` na VPS; `server.` no Stape.
+     - **Com problema:**
+       1. **VPS não baixa imagem do GitHub** (`denied`, itens 205–206). Sem isso não há subida. No ar segue a
+          `sha-7e9de25`: **Enquetes fora do ar desde 20/11** e a `sha-0b9a409` parada.
+       2. **PayPal não tem integração.** Em 24 h chegou 1 aviso à função antiga da agência
+          (`crystal_paypal_webhook_ingest`); as rotinas que processavam estão desligadas desde 28/11 e a base antiga
+          já não era atualizada desde meados de outubro. Compra pelo PayPal só vira acesso por liberação manual.
+       3. **n8n no ar ainda é a versão de 14/10:** o webhook não confere assinatura (a versão de 24/10, com a
+          conferência, nunca foi publicada) e o e-mail de boas-vindas tem o texto antigo.
+       4. **Rotina antiga da agência falhando sempre:** job 6 do pg_cron (`leticia_crystal_archive_chat_histories`,
+          2× por dia) estoura o tempo em todas as 60 últimas execuções (30 dias). Não afeta o app. A tabela de
+          histórico do WhatsApp tem ~1,07 milhão de linhas; o banco, 5,9 GB. Proposta: desligar o job (como os 3, 4
+          e 5) ou consertar, se a Crystal do WhatsApp ainda for ficar no ar. Não mexi.
+       5. **Menores:** DMARC em `p=none`; avisos do Supabase (proteção contra senha vazada desligada; funções da
+          agência sem `search_path` fixo; extensões no schema `public`); `cron.job_run_details` com 371 MB.
+     - **A confirmar:** `crystal_memoria_ficha` tem 176 linhas, todas "apagado" (nenhuma ficha pronta;
+       `app_ficha_andamento`: 0 de 10.998). A memória do WhatsApp chega por `app_historico_whatsapp`, que funciona;
+       não sei se a ficha foi deixada de lado de propósito.
+     - **Pedido ao dono para fechar o que não vejo:** foto da tela Painel › Integrações depois de tocar em conferir
+       (Chatwoot, notificações, banco, Redis, ActiveDev, WhatsApp); na VPS, `df -h /` e
+       `bash bootstrap-vps.sh backup-conferir`; no n8n, Executions filtrado por Error.
