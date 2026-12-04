@@ -3772,3 +3772,20 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Pedido ao dono para fechar o que não vejo:** foto da tela Painel › Integrações depois de tocar em conferir
        (Chatwoot, notificações, banco, Redis, ActiveDev, WhatsApp); na VPS, `df -h /` e
        `bash bootstrap-vps.sh backup-conferir`; no n8n, Executions filtrado por Error.
+209. **04/12 (~13:00 UTC): o dono reconectou o conector da Hostinger; VPS conferida (só leitura).**
+     - **Máquina:** `srv2006998`, KVM 4, ligada. CPU média 6,8% na semana (pico 26,5% no backup das 03h), sem
+       estrangulamento. Memória 3,8 de 16 GB. 48,7 dias sem reiniciar (o aviso "System restart required" segue).
+     - **Disco (medida da Hostinger, de 204,8 GB):** pico de 203,8 GB em 03/12 às 19h (99,5%); **162,9 GB agora
+       (79,5%)** depois da limpeza do item 205.
+     - **Backup desta madrugada rodou:** às 03h–04h de 04/12 o disco subiu 2,2 GB e saíram 5,2 GB pela rede (o envio
+       ao R2). Nos outros dias da semana o padrão é o mesmo (cerca de 4,4 GB de saída às 04h).
+     - **Achado: em 02/12 às 03h o disco subiu 26 GB de uma vez** (de 172 para 198 GB), e em 01/12 tinha caído 20 GB.
+       É o desenho do backup "completo" semanal das fotos e anexos (um tar novo entra, o de 14 dias sai). Só que em
+       02/12 saíram 7,2 GB pela rede no dia inteiro: **o arquivo grande parece não ter ido para o R2.** A confirmar
+       na VPS: `ls -laSh /root/crystal/backups | head -15` e `bash bootstrap-vps.sh backup-conferir`.
+     - **Vai encher de novo:** os dumps apagados eram os de mais de 3 dias; os que ficaram só saem com 14 dias. Até lá
+       entram uns 4,2 GB por noite sem sair nada, mais o completo semanal (20 GB ou mais). Com 42 GB livres, **o
+       disco enche de novo entre 10 e 13/12** se nada mudar. Paliativo: repetir o comando de limpeza do roteiro uma
+       vez por semana. Conserto: mudar a guarda local no `bootstrap-vps.sh` (itens 204 e 206).
+     - **O que o conector NÃO mostra:** os serviços (a VPS usa Swarm; a lista de projetos Docker veio vazia), os logs
+       e a credencial do `ghcr.io`. O `denied` do item 206 continua dependendo do token novo, pelo terminal.
