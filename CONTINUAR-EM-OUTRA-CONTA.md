@@ -3860,3 +3860,15 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      disco foi limpo (estava em 96%, 9,4 GB livres: o backup antes da subida precisa de uns 8 GB e as imagens de
      mais uns 2); e então seguir o roteiro (conferir o que está no ar, superadmin, backup, `app-subir`, memória,
      conferência).
+216. **07/12 (~15:00 UTC): `sha-0b9a409` NO AR.** Saída do `app-subir` colada pelo dono: as três imagens baixadas,
+     `api.env` aceito, os cinco serviços 1/1, os três do app em `sha-0b9a409` sem rollback, HTTPS 200 em `app.` e em
+     `/healthz`, base de alunos respondendo. Passo da memória feito nos dois serviços (os dois "converged").
+     - **Conferido daqui:** `/auth/modo` com `"cpf":false`; `/healthz` ok; `/me/idioma-pais` sem login responde 401
+       (na versão anterior a rota não existia e dava 404): é a versão nova.
+     - **Entrou no ar:** Enquetes de volta (estavam fora desde 20/11), enviar Mensagem sem código por e-mail, silêncio
+       pelo horário de Brasília, idioma e país no primeiro acesso (chave DESLIGADA), ficha com idioma e país, os
+       ajustes de layout. Migração `yip1_01_idioma_pais` aplicada pelo `app-subir`.
+     - **Não confirmado pelo dono:** se o backup rodou antes da subida; se os três e-mails de superadmin foram gravados
+       antes do `app-subir` (senão seguem só com o `marketing@` até a próxima subida); os limites de memória
+       (`docker service inspect`); o `df -h /` depois da limpeza; se o token vazado (item 214) foi apagado.
+     - **Volta:** `app-subir sha-7e9de25` + passo da memória (fica sem Enquetes e sem a tela). Sem volta de banco.
