@@ -3872,3 +3872,10 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        antes do `app-subir` (senão seguem só com o `marketing@` até a próxima subida); os limites de memória
        (`docker service inspect`); o `df -h /` depois da limpeza; se o token vazado (item 214) foi apagado.
      - **Volta:** `app-subir sha-7e9de25` + passo da memória (fica sem Enquetes e sem a tela). Sem volta de banco.
+217. **07/12 (~15:10 UTC): conferência depois da subida, tudo certo.** Memória: `crystal_app_app_crystal 2684354560`
+     e `crystal_app_app_api 2147483648`. `SUPERADMIN_EMAILS` no `api.env` com os três (Letícia, o de equipe do Luiz e
+     `marketing@`): a pendência de 20/11 está fechada. Disco em **55%, 88 GB livres** (a limpeza dos backups antigos
+     foi feita). Com isso o completo de domingo 13/12 cabe (27 GB + 27 GB de cópia temporária); o conserto do script
+     de backup (item 210) continua necessário, porque nenhum completo chega ao R2.
+     - **Falta do dono:** conferir no celular (Enquetes, chave em Teste, tela no iPhone, depois Ligado); confirmar que
+       o token vazado foi apagado e que houve backup antes da subida; decidir o conserto do backup.
