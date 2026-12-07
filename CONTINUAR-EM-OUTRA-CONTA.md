@@ -3840,3 +3840,17 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      (`X-OAuth-Scopes`). Leitura do resultado: sem credencial = o `app-ghcr` não gravou; 401 = token vencido ou
      colado errado; fine-grained = não serve para o `ghcr.io`; sem `read:packages` = gerar de novo com a caixa
      marcada; conta diferente de LFcrystal766 = gerar na conta dona das imagens.
+214. **07/12: causa do `denied` achada, e UM TOKEN DO GITHUB VAZOU NO CHAT (trocar).**
+     - **Saída do diagnóstico do item 213:** tipo do token `fine-grained` (`github_pat_…`, 93 caracteres), conta
+       LFcrystal766, nenhuma permissão clássica listada. E o campo "usuário guardado" veio com o próprio token.
+     - **Dois erros no `app-ghcr`:** (1) na pergunta do usuário o dono colou o token em vez de dar Enter; (2) o token
+       é do tipo fine-grained, que o `ghcr.io` não aceita. Por isso o `docker login` passou e o `pull` dá `denied`.
+     - **Vazamento, e a falha foi minha:** o comando que passei imprimia o "usuário guardado" sem máscara, por supor
+       que ali estaria só o nome da conta. Como o token estava nesse campo, ele saiu inteiro na saída que o dono colou
+       no chat. **O valor NÃO está neste repositório** e não deve ser escrito em lugar nenhum. Regra da casa: vazou,
+       troca. Pedido ao dono: apagar esse token no GitHub (Settings › Developer settings › Personal access tokens ›
+       Fine-grained tokens) antes de qualquer outra coisa.
+     - **Lição para os próximos diagnósticos:** nunca imprimir campo de credencial, nem o que "deveria" ser só o nome;
+       mostrar só prefixo de 4 letras e tamanho.
+     - **Conserto:** token CLÁSSICO (`ghp_…`) só com `read:packages`, na conta LFcrystal766; `app-ghcr` com Enter na
+       primeira pergunta e o token só na segunda; `docker pull` para conferir.
