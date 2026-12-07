@@ -3834,3 +3834,9 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `backup-conferir` depois da limpeza; o passo de backup antes da subida refaz o envio dos bancos de qualquer jeito.
      - **Continua valendo o item 210:** nenhum completo das fotos chega ao R2 (limite de 5 GB); conserto do script
        ainda não feito, aguardando o dono escolher remendo ou versão de 24/10.
+213. **07/12: "denied de novo" no `docker pull`, sem mais detalhe.** Passei ao dono um comando só de leitura que
+     mostra, sem revelar o token: se há credencial do `ghcr.io` guardada no Docker da VPS, o usuário, o tipo do token
+     (clássico `ghp_` ou fine-grained `github_pat_`), a conta a que ele pertence e as permissões que o GitHub lista
+     (`X-OAuth-Scopes`). Leitura do resultado: sem credencial = o `app-ghcr` não gravou; 401 = token vencido ou
+     colado errado; fine-grained = não serve para o `ghcr.io`; sem `read:packages` = gerar de novo com a caixa
+     marcada; conta diferente de LFcrystal766 = gerar na conta dona das imagens.
