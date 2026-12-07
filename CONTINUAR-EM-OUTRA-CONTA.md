@@ -3854,3 +3854,9 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        mostrar só prefixo de 4 letras e tamanho.
      - **Conserto:** token CLÁSSICO (`ghp_…`) só com `read:packages`, na conta LFcrystal766; `app-ghcr` com Enter na
        primeira pergunta e o token só na segunda; `docker pull` para conferir.
+215. **07/12: token do `ghcr.io` resolvido.** `app-ghcr` com Enter no usuário e o token clássico na segunda pergunta:
+     `ok docker login ghcr.io como LFcrystal766`. O `docker pull …-api:sha-0b9a409` passou a baixar as camadas (a
+     saída colada parou no meio do download). Falta confirmar: o token vazado do item 214 foi apagado no GitHub; o
+     disco foi limpo (estava em 96%, 9,4 GB livres: o backup antes da subida precisa de uns 8 GB e as imagens de
+     mais uns 2); e então seguir o roteiro (conferir o que está no ar, superadmin, backup, `app-subir`, memória,
+     conferência).
