@@ -3816,3 +3816,7 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        publicação da versão de 24/10 (README › "Revisão de segurança de 24/10").
      - **O `backup-conferir` de hoje:** 600 objetos no R2; último de 04/12 03:38 (bancos e diferenciais). Confere com
        as métricas: 5,2 GB de saída às 04h.
+211. **07/12: o mesmo pedido de liberação do item 207 chegou de novo (`pep***@gmail.com`).** Conferido, sem mudar
+     nada: a linha "Liberação manual" de 04/12 segue ativa, sem bloqueio, e o login pelo e-mail responde
+     `liberado = true`. Se o cliente não consegue entrar, a causa é outra (código que não chega, e-mail digitado
+     diferente do que ele usa). Pedido ao dono: o que aparece na tela dele. O nome segue o provisório "Cliente".
