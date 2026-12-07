@@ -3820,3 +3820,17 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      nada: a linha "Liberação manual" de 04/12 segue ativa, sem bloqueio, e o login pelo e-mail responde
      `liberado = true`. Se o cliente não consegue entrar, a causa é outra (código que não chega, e-mail digitado
      diferente do que ele usa). Pedido ao dono: o que aparece na tela dele. O nome segue o provisório "Cliente".
+212. **07/12: o dono foi subir a `sha-0b9a409` e mandou a saída dos dois primeiros passos. Os dois bloqueios seguem.**
+     - **Disco em 96% (9,4 GB livres).** `/root/crystal/backups` com 130 GB: três completos das fotos (27 GB de 06/12,
+       26 GB de 02/12, 22 GB de 22/11) e onze dumps do banco do app de 3,7 GB (30/11 a 07/12). A limpeza passada em
+       04/12 (item 210) não foi feita, e o completo de domingo entrou como previsto.
+     - **`docker pull` ainda `denied`.** O token novo do `ghcr.io` ainda não foi posto na VPS (`app-ghcr`).
+     - **Limpeza passada agora** (listar, apagar, conferir): `crystal_uploads-202611*` e
+       `crystal_uploads-2026120[1-5]T*` (o completo de 06/12 substitui tudo isso na VPS), e os dumps do banco do app de
+       30/11 a 04/12 (`crystal_web_chat-2026113*` e `crystal_web_chat-2026120[1-4]T*`; os de 03/12 19:28 e 04/12 estão
+       confirmados no R2, os manuais de 18:42 e 19:14 são repetidos). Ficam: o completo de 06/12, o diferencial de
+       07/12 e os dumps de 05, 06 e 07/12. Deve liberar perto de 95 GB.
+     - **Não sei se os envios de 06 e 07/12 ao R2 fecharam** (o disco estava quase cheio). A conferir com
+       `backup-conferir` depois da limpeza; o passo de backup antes da subida refaz o envio dos bancos de qualquer jeito.
+     - **Continua valendo o item 210:** nenhum completo das fotos chega ao R2 (limite de 5 GB); conserto do script
+       ainda não feito, aguardando o dono escolher remendo ou versão de 24/10.
