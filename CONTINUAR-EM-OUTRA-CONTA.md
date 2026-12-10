@@ -3914,3 +3914,24 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        apaga limites de memória e variáveis postas à mão); depois de publicar, rodar `scripts/conferir-producao.sh`.
        **Nunca mais subir `sha-0b9a409`, `sha-7e9de25`, `sha-2b645e9` nem nenhuma tag anterior a 09/12:** todas mandam
        os clientes para o motor antigo. Os roteiros antigos de `crystal-em-casa/publicar-*.md` ficam só como histórico.
+
+219. **10/12: saída do comando do item 218 colada pelo dono. O APP NÃO GASTOU A MAIS EM 09/12.**
+     - **Gasto do app por dia (tabela `uso_turnos`, hora de Brasília):** 01/12 US$ 10,76; 02/12 10,63; 03/12 9,96;
+       04/12 9,82; 05/12 8,45; 06/12 9,45; 07/12 8,44; 08/12 8,12; **09/12 9,29** (5.808 respostas). Média de US$ 9,44
+       por dia, perto de US$ 285 por mês, cerca de US$ 0,0016 por resposta.
+     - **Os três suspeitos do item 218 dentro do app caíram:** o motor antigo custou o mesmo por resposta (US$ 0,00104
+       contra US$ 0,00113 da 3.0, os dois no `openai/gpt-6-luna`); a volta da 3.0 não deu pico (perfil: 64 a 121 por
+       hora, US$ 0,23 a 0,39 por hora, igual a um dia normal); nenhum cliente passou de US$ 0,28 em 24 h.
+     - **Se o painel do OpenRouter mostrar bem mais que US$ 9 a 10 em 09/12, a diferença veio de fora do app** (testes
+       de bancada com modelo juiz, outra chave na mesma conta). Falta o dono dizer o número que viu e, se for maior,
+       olhar a página Activity por modelo.
+     - **Para onde vai o dinheiro (09/12):** respostas no `gpt-6-luna` US$ 6,25; reescrita de perfil e resumo no
+       `anthropic/claude-haiku-4.5` US$ 2,67 (US$ 0,0033 cada, três vezes o preço de uma resposta); 24 chamadas por
+       dia no Haiku como `turno` do motor atual, US$ 0,23 (uma por hora, origem a conferir); Dores US$ 0,12.
+     - **Achado: o cache das instruções quase não funciona.** Em 09/12 a 3.0 mandou 20,5 milhões de tokens de entrada
+       e só 0,6 milhão veio do cache (3%); em 06/12, 1,2 de 44,7. São uns 8.700 tokens de entrada por resposta, pagos
+       inteiros. É a maior alavanca para baixar a conta, mas mexe na montagem da Crystal (`apps/crystal`, trabalho da
+       outra sessão): só com autorização do dono. Não investigado ainda.
+     - **Não saiu na colagem:** a primeira linha (`docker service ls`, colou com caracteres a mais e deu "command not
+       found") e a última (o que a limpeza apagou). Pedi de novo, uma linha por vez.
+
