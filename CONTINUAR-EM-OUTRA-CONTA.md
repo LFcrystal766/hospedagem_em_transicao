@@ -3935,3 +3935,39 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Não saiu na colagem:** a primeira linha (`docker service ls`, colou com caracteres a mais e deu "command not
        found") e a última (o que a limpeza apagou). Pedi de novo, uma linha por vez.
 
+220. **10/12: "Investiga o cache" (pedido do dono). Causa achada na cobrança; falta um teste de 2 centavos para escolher o conserto.**
+     - **No ar (colado pelo dono):** os três serviços em **`sha-625b1fe`** (a `main` do app).
+     - **O que a cobrança mostra, com conta que fecha no centavo em 4 linhas de `uso_turnos`:** o `openai/gpt-6-luna`
+       custa US$ 0,10 por milhão de tokens de entrada, US$ 0,50 de saída, **US$ 0,125 para gravar no cache e US$ 0,01
+       para ler dele** (lista pública do OpenRouter). Em 06, 08 e 09/12, o custo dos turnos é igual a "toda a entrada a
+       US$ 0,125 + saída a US$ 0,50" (ex.: 09/12, motor atual: 27,0 × 0,125 + 0,38 × 0,50 = US$ 3,57, o valor cobrado).
+       Ou seja: **pagamos 25% a mais em quase todo o texto enviado (gravação) e só 2 a 3% volta como leitura com
+       desconto.** A documentação do OpenRouter confirma: do GPT-5.6 em diante a gravação é cobrada em todo pedido,
+       mesmo no cache automático, seja ele lido depois ou não.
+     - **Por que quase nunca lê (hipótese, a confirmar no teste):** o modelo tem 6 fornecedores (OpenAI, Azure, Vertex,
+       Bedrock e duas variantes) e cada pedido cai em um deles ao acaso; o cache é de cada fornecedor. O OpenRouter só
+       fixa o fornecedor por conversa, e a "conversa" é a primeira mensagem de sistema inteira, que na Crystal muda a
+       cada pedido (alma + exemplos + perfil + data e hora num texto só). O código só marca cache para modelos da
+       Anthropic (`montagem.ts`, `ehAnthropic`).
+     - **Texto fixo da 3.0:** `apps/crystal/prompt/crystal-3.md`, 25.141 caracteres (uns 6,5 a 7 mil tokens) de cerca
+       de 8.700 tokens de entrada por resposta: uns 75% de cada pedido são iguais para todo mundo.
+     - **Consertos possíveis (documentação do OpenRouter, prompt caching):** (a) `session_id` fixo no pedido, para todos
+       os pedidos irem ao mesmo fornecedor; (b) cache explícito: `prompt_cache_options: {mode: "explicit", ttl: "30m"}`
+       no pedido e `prompt_cache_breakpoint: {mode: "explicit"}` na parte de texto da alma; (c) no mínimo, desligar a
+       gravação automática (`prompt_cache_options: {mode: "explicit"}` sem marca), que tira os 25% sem risco.
+     - **Economia estimada (a confirmar):** só (c): cerca de US$ 1,10 por dia (US$ 33 por mês). Com a alma lida do
+       cache em quase todo pedido: cerca de US$ 4 por dia (US$ 120 por mês, de uns US$ 285).
+     - **Segunda alavanca, decisão do dono:** perfil e resumo usam `anthropic/claude-haiku-4.5` (US$ 1,8 a 3,2 por dia,
+       US$ 0,0033 por reescrita). No `gpt-6-luna` custaria um décimo; muda a qualidade da memória, não mexi.
+     - **Teste entregue ao dono:** `crystal-em-casa/diagnostico/teste-cache.mjs` (commit `592e180`, sha256 começa em
+       `16ffbb2e264b8768`). Roda dentro do container da Crystal com a chave que já está lá, nunca impressa: 15 pedidos
+       com texto inventado, 5 jeitos (como hoje; sessão fixa; marca + sessão; marca sem sessão; cache desligado),
+       imprime fornecedor, tokens lidos e gravados e custo. Cerca de US$ 0,02 e 1,5 minuto. Ensaiado aqui contra um
+       servidor falso; nunca rodou de verdade.
+     - **Depois do teste:** preparar a mudança em branch nascida da `origin/main` do app (`apps/crystal/src/montagem.ts`
+       e `openrouter.ts`), com testes, e entregar para publicar serviço a serviço. Mexe na Crystal: o dono autorizou
+       investigar; publicar é outro pedido.
+     - **Limpeza da memória (item 218):** o log não mostrou nenhuma linha de "apagadas" desde 07/12, mas o log dos
+       containers antigos pode já não existir. `criado_em` guarda a data original das conversas importadas, então a
+       dúvida vale. Pedi ao dono a contagem de mensagens com mais de 180 dias e a data da mais antiga.
+
