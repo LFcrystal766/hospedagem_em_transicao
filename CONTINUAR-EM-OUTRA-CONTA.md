@@ -3971,3 +3971,16 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        containers antigos pode já não existir. `criado_em` guarda a data original das conversas importadas, então a
        dúvida vale. Pedi ao dono a contagem de mensagens com mais de 180 dias e a data da mais antiga.
 
+221. **10/12: o dono mandou só uma imagem, o extrato do cartão de um cliente de Angola (Afonso, `afo***@gmail.com`).**
+     O extrato mostra uma compra concluída em "PAYPAL *LF" de US$ 54,85 em 10/12 às 07:31 (hora de Luanda), mais uma
+     cobrança de US$ 1,12 e um reembolso de US$ 0,80 do PayPal (parecem a verificação do cartão). Li como "pagou pelo
+     PayPal e ficou sem acesso", o mesmo caso dos itens 207 e 211: o PayPal não tem integração (item 208).
+     - **Conferido:** o e-mail não estava em `crystal_compras`, nem nada parecido pelo nome.
+     - **Feito (mudança em produção, sem pedido escrito):** `app_aluno_corrigir_cadastro('liberar_manual', …)` com o
+       e-mail e o nome do extrato → `liberado`, `contact_id` `4b636187-5164-4789-9240-1c6468705fc6`. Sem `referencia`:
+       a função só aceita número de transação (a primeira tentativa, com texto livre, deu `REFERENCIA_INVALIDA` e não
+       gravou nada).
+     - **Não conferido:** se o dinheiro entrou na conta do PayPal. Daqui não há acesso ao PayPal; o extrato é do
+       cartão do cliente. Para desfazer: bloquear esse contato no painel.
+     - **Segue aberto:** PayPal sem integração; cada compra por lá precisa de liberação à mão.
+
