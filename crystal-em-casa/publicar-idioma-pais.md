@@ -1,5 +1,11 @@
 # Publicar: idioma e país no primeiro acesso + Enquetes de volta (02/12/2026)
 
+> **NÃO USAR MAIS (10/12/2026). Fica só como histórico.** A `sha-0b9a409` não conhece a Crystal 3.0: publicada em
+> 07/12, mandou todos os clientes para o motor antigo por dois dias e apagou variáveis postas à mão no serviço. O que
+> está no ar desde 09/12 é a `main` do app, que já tem idioma e país. A volta para `sha-7e9de25` descrita abaixo também
+> não vale. Regras de publicação: `CLAUDE.md` do app, seção "Antes de publicar"; resumo no item 218 do
+> `CONTINUAR-EM-OUTRA-CONTA.md`.
+
 - **Versão:** branch `painel/espanhol`, imagem **`sha-0b9a409`** (commit `0b9a409`).
 - **Pedido do dono (01–02/12):** quem entra no app pela primeira vez escolhe o idioma que fala e, em seguida, o país
   onde mora. Quem já está no app segue em português e não vê nada novo.

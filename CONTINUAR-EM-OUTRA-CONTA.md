@@ -3879,3 +3879,38 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      de backup (item 210) continua necessário, porque nenhum completo chega ao R2.
      - **Falta do dono:** conferir no celular (Enquetes, chave em Teste, tela no iPhone, depois Ligado); confirmar que
        o token vazado foi apagado e que houve backup antes da subida; decidir o conserto do backup.
+
+218. **10/12 (~01:30 UTC; 09/12 à noite em Brasília): "créditos do OpenRouter foram gastos demais hoje, por quê?"**
+     Investigado só com leitura (registros do Supabase e o GitHub do app). **O gasto em dólar não dá para ver daqui:**
+     ele fica na tabela `uso_turnos` do banco `crystal_agente`, na VPS, e no painel do OpenRouter. O que ficou provado:
+     - **Não foi volume.** Compras por dia (32 em 09/12; 34 e 40 nos dias anteriores), logins por hora e conversas por
+       hora iguais aos dias anteriores. A base de regras não mudou desde 21/10 (27 trechos, 17.941 caracteres).
+     - **ERRO MEU, de 07/12: a `sha-0b9a409` TIROU A CRYSTAL 3.0 DO AR POR DOIS DIAS.** Outra sessão tinha publicado a
+       Crystal 3.0 em 22/11 (branch `crystal/motor-3-app`, só o serviço da Crystal, `sha-5401962`) e o interruptor
+       `op_crystal_motor` estava gravado no banco como `3.0`. A `painel/espanhol` nasceu da `280a1d7`, que não conhece
+       esse valor: valor desconhecido vira `atual`, sem erro na tela nem no log. De **07/12 12:05 até 09/12 16:55
+       (Brasília)** todos os clientes foram atendidos pelo motor antigo (alma antiga, 3 buscas na base por mensagem;
+       nos registros: `crystal_hybrid_search` de 1 para 200–360 por hora). Eu não conferi a `main` nem as branches novas
+       antes de preparar a versão. É a quinta vez que uma publicação de linha antiga tira trabalho do ar (10/11, 11/11,
+       13/11, 20/11 e 07/12).
+     - **Corrigido pela outra sessão em 09/12 ~16:55 (Brasília):** branch `crystal/motor-3-volta` (= `painel/espanhol`
+       + Crystal 3.0), a `main` do app em `625b1fe`. A API segue com idioma e país (`/me/idioma-pais` responde 401) e o
+       login sem CPF. A tag exata no ar não dá para ver daqui: pedir `docker service ls` ao dono.
+     - **Segundo efeito do mesmo erro:** `CRYSTAL_RETENCAO_DIAS` só existia no serviço (10 anos, decisão do dono de
+       13/11) e o `app-subir` a apagou. De 07 a 09/12 a limpeza rodou com 180 dias. Se havia mensagem com mais de 180
+       dias (conversa antiga importada do WhatsApp), pode ter sido apagada. A outra sessão pôs 3650 como padrão no
+       código (`16f60fd`). Falta conferir no log se algo foi apagado (comando entregue ao dono).
+     - **Suspeitos do gasto, em ordem:** (1) testes com modelo juiz caro na mesma conta do OpenRouter (a bancada da
+       Crystal 3.0 usa `anthropic/claude-sonnet-5.5`; uma rodada de conferência custou US$ 21,83 em 22/11); (2) os dois
+       dias no motor antigo (prompt maior e uma chamada de busca a mais por mensagem); (3) a volta da 3.0 às 16:55, que
+       refaz o perfil de cada cliente na primeira mensagem (gravações de memória de 15–30 para 60–117 por hora).
+       Custo normal medido pela outra sessão: cerca de US$ 0,001 por resposta na 3.0, modelo `openai/gpt-6-luna`.
+     - **Entregue ao dono:** um comando só de leitura para a VPS (gasto por dia, por motor, tipo e modelo; hora a hora;
+       quem mais gastou; as tags no ar; o que a limpeza apagou). Com a saída dele a causa fecha.
+     - **REGRAS NOVAS, valem para toda sessão (estão no `CLAUDE.md` do app, seção "Antes de publicar"):**
+       a base de todo trabalho é a **`origin/main` do app**, nunca uma branch antiga; antes de gerar imagem,
+       `git merge-base --is-ancestor origin/main HEAD` tem de dar certo; publicar **serviço a serviço** com
+       `docker service update --with-registry-auth --image`, na ordem crystal, api, web (o `app-subir` refaz a stack e
+       apaga limites de memória e variáveis postas à mão); depois de publicar, rodar `scripts/conferir-producao.sh`.
+       **Nunca mais subir `sha-0b9a409`, `sha-7e9de25`, `sha-2b645e9` nem nenhuma tag anterior a 09/12:** todas mandam
+       os clientes para o motor antigo. Os roteiros antigos de `crystal-em-casa/publicar-*.md` ficam só como histórico.
