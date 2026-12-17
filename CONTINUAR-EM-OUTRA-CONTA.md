@@ -4085,4 +4085,16 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `crystal_guru_webhook_ingest`, `crystal_paypal_webhook_ingest` (e os processadores e o `crystal_dlq_replay`).
        pg_cron 3, 4 e 5 (processadores) desligados desde 28/11; nenhuma função ou gatilho do banco chama URL de fora.
      - **17/12:** o dono baixou o roteiro na VPS e o sha256 conferiu (`a9ed6c198715e208`). Falta rodar.
+     - **17/12 ~20:27 (hora da VPS): roteiro rodado.** 40 arquivos, 17 serviços, credenciais e fluxos do n8n, webhooks;
+       **256 chaves** em `/root/crystal-tudo-20261217-2027.env.age` (20 KB, cifrado). Nomes conferidos daqui (sem
+       valores). Achados no inventário: fluxo ativo "Crystal · compra e reembolso da **Hotmart**" e credencial
+       "Hotmart · hottok" no n8n (não havia registro disso aqui); 4 credenciais "Header Auth account" sem nome claro;
+       credenciais e fluxo da "Crystal provisória (OpenRouter)" ainda ativos no n8n; `.vigia` com TOKEN e CHAT (alerta
+       pelo Telegram).
+     - **Fora do arquivo, por natureza:** a chave PRIVADA do `age` dos backups (só no Bitwarden, de propósito), as senhas
+       de entrada do Portainer, do n8n e do Chatwoot (ficam nos bancos com hash, não há como ler) e as contas de fora da
+       VPS (lista no fim do arquivo).
+     - **ATENÇÃO:** o dono rodou o `scp` e o `age -d` DENTRO da VPS. O `scp` só deu a ajuda (precisa rodar no
+       computador); o `age -d` decifrou e deixou **`/root/crystal-tudo.env` EM CLARO no disco da VPS**. Pedi: `chmod 600`,
+       copiar para o Bitwarden e `shred -u` nele e no `.age`.
 
