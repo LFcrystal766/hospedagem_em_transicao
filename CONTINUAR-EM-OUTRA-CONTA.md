@@ -4084,4 +4084,5 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Supabase (lido daqui):** 15 Edge Functions; webhooks de entrada sem verificação de JWT: `crystal_assiny_webhook_ingest`,
        `crystal_guru_webhook_ingest`, `crystal_paypal_webhook_ingest` (e os processadores e o `crystal_dlq_replay`).
        pg_cron 3, 4 e 5 (processadores) desligados desde 28/11; nenhuma função ou gatilho do banco chama URL de fora.
+     - **17/12:** o dono baixou o roteiro na VPS e o sha256 conferiu (`a9ed6c198715e208`). Falta rodar.
 
