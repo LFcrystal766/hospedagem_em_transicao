@@ -4047,4 +4047,9 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **17/12: o dono LIBEROU a exceção** (chave separada do OpenRouter, só da transcrição, com limite de crédito, no
        serviço da API). Registrada no `CLAUDE.md`, em "Regras que não mudam". Próximo passo do dono: criar a chave no
        OpenRouter (Keys › Create key, limite de US$ 5 por mês) e rodar o roteiro na VPS.
+     - **17/12: o dono decidiu usar a MESMA chave do OpenRouter da Crystal** (recomendei uma separada com limite: vazou,
+       gasta todo o saldo, e apagar derruba a Crystal junto). `CLAUDE.md` atualizado com isso. O roteiro ganhou o modo
+       `USAR_CHAVE_DA_CRYSTAL=1`: lê `OPENROUTER_API_KEY` do serviço `crystal_app_app_crystal` (ou do container), sem
+       mostrar. Ensaiado com Docker e OpenRouter falsos pelos dois caminhos. **Trocar a chave da Crystal no futuro exige
+       trocar a `TRANSCRIPTION_API_KEY` da API também.**
 

@@ -51,12 +51,22 @@ JS
 C=$(container)
 [ -n "$C" ] || { echo "Container da API não encontrado. Nada mudou."; exit 1; }
 
-read -rsp "Cole a chave NOVA do OpenRouter, só da transcrição (não aparece na tela) e aperte Enter: " K; echo
+if [ "${USAR_CHAVE_DA_CRYSTAL:-}" = "1" ]; then
+  # Decisão do dono (17/12/2026): a mesma chave da Crystal. Lida do serviço da Crystal, sem aparecer na tela.
+  K=$(docker service inspect crystal_app_app_crystal --format '{{range .Spec.TaskTemplate.ContainerSpec.Env}}{{println .}}{{end}}' 2>/dev/null | sed -n 's/^OPENROUTER_API_KEY=//p' | head -1)
+  if [ -z "$K" ]; then
+    CC=$(docker ps -q -f "name=crystal_app_app_crystal\." | head -1)
+    [ -n "$CC" ] && K=$(docker exec "$CC" printenv OPENROUTER_API_KEY 2>/dev/null)
+  fi
+  echo "Usando a chave do OpenRouter da Crystal (lida do serviço, não aparece na tela)."
+else
+  read -rsp "Cole a chave NOVA do OpenRouter, só da transcrição (não aparece na tela) e aperte Enter: " K; echo
+fi
 K=$(printf '%s' "$K" | tr -d '[:space:]')
 case "$K" in sk-or-*) ;; *) echo "Isso não parece chave do OpenRouter (começa com sk-or-). Nada mudou."; exit 1 ;; esac
 
 echo
-echo "== 1. Teste com a chave nova, sem mudar nada no servidor"
+echo "== 1. Teste com a chave, sem mudar nada no servidor"
 export TRANSCRIPTION_API_KEY="$K"
 saida=$(docker exec -i -e TRANSCRIPTION_API_KEY -e "TRANSCRIPTION_API_URL=$URL" -e "TRANSCRIPTION_MODEL=$MODELO" "$C" node --input-type=module <<<"$TESTE" 2>&1)
 echo "$saida"
