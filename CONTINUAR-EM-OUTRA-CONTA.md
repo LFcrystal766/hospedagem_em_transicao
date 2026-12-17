@@ -4057,4 +4057,12 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        roteiro, que só aceita `SIM`, não mudou nada. Pedi para rodar de novo com `SIM` em maiúsculas.
      - **17/12: o dono rodou de novo e digitou `SIM`.** A saída parou em "== 3. Aplicando só no serviço da API" (o
        `docker service update` espera a API nova subir; a saída dele vai para /dev/null). Falta a conferência do fim.
+     - **17/12 ~17:59 (hora da VPS): TROCA FEITA E CONFERIDA.** Serviço da API atualizado só por
+       `docker service update --env-add` (sem `app-subir`): `TRANSCRIPTION_API_URL=https://openrouter.ai/api/v1/audio/transcriptions`,
+       `TRANSCRIPTION_MODEL=openai/whisper-large-v3-turbo`, `TRANSCRIPTION_API_KEY` = a chave da Crystal (73 caracteres),
+       `TRANSCRIPTION_PRICE_PER_HOUR_USD=0.012`. Guardado no `/root/crystal/app/.externos` (cópia do antigo em
+       `.externos.antes-openrouter-20261217-1759`). Conferência no container novo: HTTP 200 e texto devolvido.
+       Volta: `docker service rollback crystal_app_app_api` (volta ao Groq com o limite de 100 por dia).
+     - **Falta:** um áudio de verdade no app (fala de alguns segundos) e, umas horas depois, conferir no log que não há
+       mais 429 nem falha C07 nova (comando entregue ao dono). Quem recebeu C07 toca em "Tentar de novo".
 

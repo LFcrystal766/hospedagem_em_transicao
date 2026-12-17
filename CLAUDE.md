@@ -30,6 +30,8 @@ situação mais recente está em `artefato/overview-2026-09-28.html` e em
 - **Sem agência desde 09/10**: tudo passa a ser nosso (compra e reembolso no nosso n8n). Nada é
   combinado com o Tuan. A Crystal do WhatsApp será encerrada: todo mundo vai para o app.
   Ordem do corte em `PROXIMOS-PASSOS.md`.
+- **Transcrição de áudio pelo OpenRouter desde 17/12/2026** (o Groq gratuito parou em 100 por dia em 14/12): variáveis
+  `TRANSCRIPTION_*` no serviço da API e no `.externos`, modelo `openai/whisper-large-v3-turbo`. Ver item 223.
 - **APP: LER ANTES DE PUBLICAR (10/12).** O que está no ar é a **`main` do app** (`625b1fe` em 09/12 = Crystal 3.0 +
   idioma e país + login sem CPF), publicada por outra sessão em 09/12 ~16:55 BRT. A tag exata só se vê na VPS
   (`docker service ls`). **Base de todo trabalho novo: `origin/main` do app, nunca uma branch antiga.** Antes de gerar
