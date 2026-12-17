@@ -4007,4 +4007,19 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        cache já está publicado). `TRANSCRIPTION_API_KEY` presente no serviço, começa com `gsk_`, 56 caracteres (formato
        certo de chave do Groq): o suspeito 1 (chave sumida) cai. A saída parou no passo 3 (leitura de 4 dias de log,
        que pode demorar); pedi os passos 5 e 6 à parte e o log só do container atual.
+     - **CAUSA ACHADA (17/12, saída do dono): a conta do Groq está limitada a 100 transcrições por DIA.** O teste
+       direto deu 200 com `x-ratelimit-limit-requests: 100` (o Groq diz que esse cabeçalho é sempre "por dia"),
+       `remaining-requests: 0`, `reset-requests: 24h` e 1.800 segundos de áudio por hora. Log do container: 116 vezes
+       HTTP 429 em 17/12 (e 1 vez 413). No banco: até 13/12 quase nenhuma falha com 324 a 695 áudios por dia; desde
+       14/12 a falha C07 (65, 175, 81, 91 por dia). O volume caiu de ~600 para ~160 áudios por dia (os clientes
+       desistem). 97% dos áudios são `webm` (Android e Chrome); o formato não é a causa.
+     - **Por que mudou em 14/12: não se sabe daqui.** Ou a conta caiu do plano pago para o gratuito (cartão, cobrança),
+       ou o Groq baixou o limite. A tabela pública de limites do Groq hoje mostra 100 pedidos por dia para os dois
+       Whisper (não deu para ver se é a do plano gratuito ou a do pago).
+     - **Saídas, sem mexer no código:** (1) o dono abre console.groq.com › Settings › Limits e Billing, confere o plano
+       e sobe para o pago (US$ 0,04 por hora de áudio; ~5 h por dia ≈ US$ 0,20 por dia) ou pede limite maior; (2) trocar
+       para a OpenAI, que usa o mesmo formato: `TRANSCRIPTION_API_URL=https://api.openai.com/v1/audio/transcriptions`,
+       `TRANSCRIPTION_MODEL=gpt-4o-mini-transcribe` (ou `whisper-1`) e uma chave da OpenAI, com
+       `docker service update --env-add` só no serviço da API (nunca `app-subir`), a chave lida com `read -rs` para não
+       ficar no histórico. Depois do conserto, o cliente com C07 toca em "Tentar de novo" e o áudio é transcrito.
 
