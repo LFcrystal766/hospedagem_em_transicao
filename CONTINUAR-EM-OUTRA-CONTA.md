@@ -4044,4 +4044,7 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        guarda no `/root/crystal/app/.externos` com cópia do antigo; confere no container novo. Volta:
        `docker service rollback crystal_app_app_api`. Ensaiado aqui com Docker e OpenRouter falsos (caminho certo,
        chave errada e texto que não é chave).
+     - **17/12: o dono LIBEROU a exceção** (chave separada do OpenRouter, só da transcrição, com limite de crédito, no
+       serviço da API). Registrada no `CLAUDE.md`, em "Regras que não mudam". Próximo passo do dono: criar a chave no
+       OpenRouter (Keys › Create key, limite de US$ 5 por mês) e rodar o roteiro na VPS.
 

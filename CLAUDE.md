@@ -87,6 +87,9 @@ situação mais recente está em `artefato/overview-2026-09-28.html` e em
   `SECRET_KEY_BASE` e as três `ACTIVE_RECORD_ENCRYPTION_*`.
 - A nossa Crystal (`app_crystal`) não tem rota pública; a chave do OpenRouter vai só
   para o `crystal.env`, nunca para o `api.env`.
+  **Exceção autorizada pelo dono em 17/12/2026:** uma chave SEPARADA do OpenRouter, só da transcrição de áudio e com
+  limite de crédito, fica no serviço da API (`TRANSCRIPTION_API_KEY`). A chave da Crystal continua só no `crystal.env`.
+  Ver item 223 do CONTINUAR.
 
 ## Segurança sempre (pedido em 29/09)
 
