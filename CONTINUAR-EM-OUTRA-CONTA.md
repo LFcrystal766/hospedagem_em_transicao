@@ -4003,4 +4003,8 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Novidade na `main` do app (outra sessão):** `e233f315` (15/12) "alma lida do cache no GPT-5.6+ (marcador
        explícito)" e `9113d197` (o 400 com o marcador refaz sem ele). É o conserto do cache do item 220, feito pela
        outra sessão; o teste `teste-cache.mjs` não é mais necessário. Se já está no ar, o passo 1 do diagnóstico mostra.
+     - **Saída parcial do diagnóstico (17/12):** no ar API e web `sha-b6e78e1`, Crystal `sha-9113d19` (o conserto do
+       cache já está publicado). `TRANSCRIPTION_API_KEY` presente no serviço, começa com `gsk_`, 56 caracteres (formato
+       certo de chave do Groq): o suspeito 1 (chave sumida) cai. A saída parou no passo 3 (leitura de 4 dias de log,
+       que pode demorar); pedi os passos 5 e 6 à parte e o log só do container atual.
 
