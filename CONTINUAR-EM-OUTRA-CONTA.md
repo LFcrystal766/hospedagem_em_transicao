@@ -4066,3 +4066,22 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Falta:** um áudio de verdade no app (fala de alguns segundos) e, umas horas depois, conferir no log que não há
        mais 429 nem falha C07 nova (comando entregue ao dono). Quem recebeu C07 toca em "Tentar de novo".
 
+224. **17/12: "juntar num único arquivo .env todas as chaves de API, tokens, webhooks e secrets... e subir aqui"**
+     (o dono deu permissão total, ciente dos riscos). Os valores estão na VPS, que daqui não alcanço.
+     - **Feito:** `crystal-em-casa/diagnostico/recolher-segredos.sh` (commit `f3014c1`, sha256 começa em
+       `a9ed6c198715e208`). Roda na VPS: junta os arquivos de `/root/crystal` (`.segredos`, `.externos`, `*.env`,
+       `.backup-fora`, `.vigia`, `.painel-ips`, as stacks), o login do Docker no ghcr, as variáveis de cada serviço do
+       Docker, as credenciais do n8n DECIFRADAS (`n8n export:credentials --decrypted`), os webhooks do n8n (URL inteira),
+       os webhooks, robôs e canais do Chatwoot e os endereços das Edge Functions do Supabase que recebem webhook, num
+       único `crystal-tudo.env` (chave repetida com o mesmo valor entra uma vez; com valor diferente, ganha
+       `__<fonte>`). No fim, uma lista do que fica fora da VPS (Cloudflare, Hostinger, GitHub, Supabase anon e access
+       token, segredos das Edge Functions, Assiny, PayPal, Stape) para preencher à mão.
+     - **Segurança:** nenhum valor na tela (só os nomes); o que está em claro fica em `/dev/shm` e é apagado no fim; o
+       `.env` sai cifrado com senha escolhida na hora (`age -p`, ou `openssl` se o `age` faltar) em
+       `/root/crystal-tudo-<data>.env.age`. Ensaiado aqui com dados e Docker falsos: 0 valores na tela.
+     - **"Subir aqui":** não vai para o GitHub (o repositório é PÚBLICO: robôs varrem chaves em segundos). Recomendei ao
+       dono guardar no Bitwarden em vez de mandar no chat.
+     - **Supabase (lido daqui):** 15 Edge Functions; webhooks de entrada sem verificação de JWT: `crystal_assiny_webhook_ingest`,
+       `crystal_guru_webhook_ingest`, `crystal_paypal_webhook_ingest` (e os processadores e o `crystal_dlq_replay`).
+       pg_cron 3, 4 e 5 (processadores) desligados desde 28/11; nenhuma função ou gatilho do banco chama URL de fora.
+
