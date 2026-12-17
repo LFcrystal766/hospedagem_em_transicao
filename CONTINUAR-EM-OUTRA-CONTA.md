@@ -4055,4 +4055,6 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **17/12, saída do dono:** o teste com a chave da Crystal PASSOU (`openrouter.ai`, `openai/whisper-large-v3-turbo`,
        HTTP 200, texto devolvido, custo US$ 0,0000033 pelo segundo de apito). Ele respondeu `sim` em minúsculas e o
        roteiro, que só aceita `SIM`, não mudou nada. Pedi para rodar de novo com `SIM` em maiúsculas.
+     - **17/12: o dono rodou de novo e digitou `SIM`.** A saída parou em "== 3. Aplicando só no serviço da API" (o
+       `docker service update` espera a API nova subir; a saída dele vai para /dev/null). Falta a conferência do fim.
 
