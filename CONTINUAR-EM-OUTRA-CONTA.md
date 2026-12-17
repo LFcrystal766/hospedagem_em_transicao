@@ -4052,4 +4052,7 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `USAR_CHAVE_DA_CRYSTAL=1`: lê `OPENROUTER_API_KEY` do serviço `crystal_app_app_crystal` (ou do container), sem
        mostrar. Ensaiado com Docker e OpenRouter falsos pelos dois caminhos. **Trocar a chave da Crystal no futuro exige
        trocar a `TRANSCRIPTION_API_KEY` da API também.**
+     - **17/12, saída do dono:** o teste com a chave da Crystal PASSOU (`openrouter.ai`, `openai/whisper-large-v3-turbo`,
+       HTTP 200, texto devolvido, custo US$ 0,0000033 pelo segundo de apito). Ele respondeu `sim` em minúsculas e o
+       roteiro, que só aceita `SIM`, não mudou nada. Pedi para rodar de novo com `SIM` em maiúsculas.
 
