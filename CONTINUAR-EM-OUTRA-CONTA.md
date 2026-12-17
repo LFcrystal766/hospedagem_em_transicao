@@ -4022,4 +4022,10 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `TRANSCRIPTION_MODEL=gpt-4o-mini-transcribe` (ou `whisper-1`) e uma chave da OpenAI, com
        `docker service update --env-add` só no serviço da API (nunca `app-subir`), a chave lida com `read -rs` para não
        ficar no histórico. Depois do conserto, o cliente com C07 toca em "Tentar de novo" e o áudio é transcrito.
+     - **Decisão do dono (17/12): ficar no Groq, plano pago** (a OpenAI sairia ~US$ 1 por dia; o Groq pago ~US$ 0,20).
+       Nada muda no servidor se a chave for da mesma organização do Groq. Depois de subir o plano, conferir com o passo
+       5 do `audio.sh` que `x-ratelimit-limit-requests` passou de 100. Se continuar 100 (a tabela pública não deixa
+       claro o limite do plano pago para o Whisper), pedir limite maior no Groq ou ir para a OpenAI (comandos prontos:
+       `app-definir` de `TRANSCRIPTION_API_URL`, `TRANSCRIPTION_MODEL` e `TRANSCRIPTION_API_KEY` + `docker service update
+       --env-add` só na API, lendo a chave do `.externos`).
 
