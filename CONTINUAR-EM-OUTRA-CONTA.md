@@ -3984,3 +3984,23 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        cartão do cliente. Para desfazer: bloquear esse contato no painel.
      - **Segue aberto:** PayPal sem integração; cada compra por lá precisa de liberação à mão.
 
+222. **17/12: "pessoas relatando problemas com o áudio, que não está dando para transcrever".** Investigado só com
+     leitura; a causa ainda não está provada (o log e o banco ficam na VPS).
+     - **Como funciona:** a API manda o áudio ao Groq (`whisper-large-v3-turbo`, `TRANSCRIPTION_API_KEY` no serviço
+       `crystal_app_app_api`). Falha do serviço (rede, tempo, 401, 429, 5xx): a bolha fica em erro com o código C07 e
+       "Tentar de novo". Áudio vazio, 400/413/415/422 ou **sem chave**: a Crystal responde a frase fixa "não entendi o
+       áudio". O código do áudio não muda desde 09/12 (só o espanhol: idioma automático na conta em espanhol).
+     - **Groq:** página de status pública "All Systems Operational" em 17/12, os dois Whisper operacionais.
+     - **Suspeitos, em ordem:** (1) a chave sumiu do serviço numa publicação (o `app-subir` de 07/12 já apagou variável
+       posta à mão, item 218); (2) limite do plano do Groq (no gratuito: 2.000 pedidos e 28.800 segundos de áudio por
+       dia, 7.200 por hora), que dá 429 a partir de certa hora até virar o dia; (3) chave revogada ou conta sem crédito
+       (401/403).
+     - **Entregue ao dono:** `crystal-em-casa/diagnostico/audio.sh` (commit `396599d`, sha256 começa em
+       `1332f3c0425d0bba`), só leitura: versões, variáveis `TRANSCRIPTION_` (da chave só o começo e o tamanho), avisos de
+       transcrição no log por dia, código e status, falhas por hora, um teste de 1 s de apito ao Groq com a chave do
+       container (mostra o HTTP e os limites) e, no banco, áudios por dia, quantos ficaram sem texto, falhas C07 e o
+       formato dos arquivos. Ensaiado aqui com log de exemplo e servidor falso.
+     - **Novidade na `main` do app (outra sessão):** `e233f315` (15/12) "alma lida do cache no GPT-5.6+ (marcador
+       explícito)" e `9113d197` (o 400 com o marcador refaz sem ele). É o conserto do cache do item 220, feito pela
+       outra sessão; o teste `teste-cache.mjs` não é mais necessário. Se já está no ar, o passo 1 do diagnóstico mostra.
+
