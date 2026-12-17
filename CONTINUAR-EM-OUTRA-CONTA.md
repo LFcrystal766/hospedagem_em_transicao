@@ -4029,3 +4029,19 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `app-definir` de `TRANSCRIPTION_API_URL`, `TRANSCRIPTION_MODEL` e `TRANSCRIPTION_API_KEY` + `docker service update
        --env-add` só na API, lendo a chave do `.externos`).
 
+223. **17/12: "vamos de OpenRouter, o plano do Groq está fora do ar".** Achado: o OpenRouter tem o mesmo endpoint da
+     OpenAI e do Groq, `POST /api/v1/audio/transcriptions` (multipart: `file`, `model`, `language`, `response_format`;
+     resposta `{"text", "usage"}`), com 37 modelos de transcrição. O `openai/whisper-large-v3-turbo` lá (fornecedores
+     Groq, DeepInfra e Prime Intellect) custa US$ 0,0000033 por segundo, **cerca de US$ 0,012 por hora de áudio**
+     (~US$ 0,06 por dia no volume de dezembro). **A API do app já fala esse formato: troca sem código, só configuração.**
+     - **Regra do CLAUDE.md em jogo:** "a chave do OpenRouter vai só para o `crystal.env`, nunca para o `api.env`".
+       Proposta: uma chave NOVA, só da transcrição, com limite de crédito no OpenRouter (a da Crystal nunca sai de
+       onde está). Precisa do OK explícito do dono para essa exceção. A alternativa que respeita a regra ao pé da
+       letra é a API mandar o áudio à Crystal e ela transcrever: muda código nos dois serviços e leva horas.
+     - **Roteiro pronto:** `crystal-em-casa/diagnostico/transcricao-openrouter.sh` (commit `288e319`, sha256 começa
+       em `ae1b013a1a907470`). Pede a chave sem mostrar; testa com 1 s de apito de dentro do container da API sem
+       mudar nada; só com `SIM` aplica `docker service update --env-add` (URL, modelo, chave, preço 0,012) só na API;
+       guarda no `/root/crystal/app/.externos` com cópia do antigo; confere no container novo. Volta:
+       `docker service rollback crystal_app_app_api`. Ensaiado aqui com Docker e OpenRouter falsos (caminho certo,
+       chave errada e texto que não é chave).
+
