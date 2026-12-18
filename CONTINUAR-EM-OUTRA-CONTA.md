@@ -4155,4 +4155,12 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        chat (nome, telefone e id da base vieram do `app_verificar_login_email`).
      - **18/12: o dono disse "Valdir não deu certo"**, sem a saída do roteiro nem o erro que o cliente vê. Pedi as duas
        coisas e passei a consulta das entradas dele (só leitura) para ver se a senha foi gravada e o que o app respondeu.
+     - **18/12, saída do dono:** o Valdir TEM senha gravada (`tem_senha t`), conta `active`, ainda sem o OK na política e
+       sem nunca ter entrado; 4× `login_senha_fail` às 21:03–21:13 (a senha digitada não confere). O hash foi testado
+       contra o `verifyPassword` do app no ensaio; o mais provável é a senha "Crystal" + números digitada errado (o "C"
+       maiúsculo; campo de senha não põe maiúscula sozinho). **Mudança no roteiro:** senha só com 10 números, e no fim o
+       roteiro testa a senha nova na própria API (`POST /auth/senha` de dentro do container; 409/200 = funciona, 401 =
+       não confere, 403 = conta barrada). Ensaiado com API falsa e Postgres local. Pedi para rodar de novo para o Valdir.
+     - **Willian (item 227):** o dono rodou a versão antiga sem `--criar` (0 contas, nada mudou). Mandei de novo o
+       comando com `--criar`.
 
