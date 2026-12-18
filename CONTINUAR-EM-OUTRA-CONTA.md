@@ -4141,3 +4141,10 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        `password_hash`; a senha aparece só na tela. Ensaiado num Postgres local: cliente ok, equipe recusada, e-mail
        inexistente e e-mail malformado recusados; o hash gerado passa no `verifyPassword` do próprio app.
 
+227. **18/12: "preciso liberar acesso desse usuário" (`w***@gmail.com`).** Não está em `crystal_compras`; o
+     `liberar_manual` respondeu `email_na_base` (nada gravado): é cliente da **base antiga** (`leticia_crystal_customers`,
+     cadastro de 23/05/2026, nome Willian) e o `app_verificar_login_email` já responde liberado (`t`). Não há o que
+     liberar na base. Se ele não entra, o mais provável é o mesmo caso do item 225 (sem senha, tentando pela tela de
+     senha): orientação "Primeiro acesso: criar senha" ou senha provisória com `senha-cliente.sh` (só se a conta já
+     existir no app).
+
