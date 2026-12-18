@@ -4147,4 +4147,10 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      liberar na base. Se ele não entra, o mais provável é o mesmo caso do item 225 (sem senha, tentando pela tela de
      senha): orientação "Primeiro acesso: criar senha" ou senha provisória com `senha-cliente.sh` (só se a conta já
      existir no app).
+     - **18/12: o dono rodou o `senha-cliente.sh` e não havia conta dele no app** (nunca entrou). O roteiro ganhou
+       `--criar ID_DA_BASE "Nome" +telefone`: procura conta ligada ao contato da base (`crystal_contact_id`); se achar
+       com outro e-mail, passa a usar o e-mail da base (como o login faz); se não, cria a conta igual à do primeiro
+       acesso (id novo, nome, e-mail, `user`, `active`, contato e telefone da base) já com a senha provisória. Ensaiado
+       num Postgres local (criar, contato com outro e-mail, argumentos inválidos). Comando com os dados dele dado só no
+       chat (nome, telefone e id da base vieram do `app_verificar_login_email`).
 
