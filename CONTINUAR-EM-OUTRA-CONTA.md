@@ -4117,4 +4117,7 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      `SIM`, para o Portainer, roda `portainer/helper-reset-password:2.45.4` no volume e sobe de novo com as mesmas
      cópias). Ensaiado com Docker falso (os dois caminhos e e-mail errado). O login do Chatwoot é o `ADMIN_EMAIL` (já
      no `.env` do item 224).
+     - **18/12, o dono perguntou como ficou.** A saída da consulta nunca chegou. Daqui (Supabase): compra segue `active`
+       e não há memória da Crystal para esse cliente (`crystal_memoria_unica` vazio para ele): sinal fraco de que ele
+       ainda não conversou. Pedi de novo a consulta ou a ficha no painel.
 
