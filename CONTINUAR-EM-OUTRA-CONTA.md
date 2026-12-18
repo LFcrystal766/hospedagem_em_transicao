@@ -4131,4 +4131,13 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Melhoria possível no app (não feita):** na tela de senha, quando a conta ainda não tem senha, dizer "você ainda
        não criou sua senha: toque em Primeiro acesso" em vez do erro genérico. Hoje o erro é igual de propósito (não
        revelar quem é cliente); precisa de decisão do dono.
+     - **18/12: o dono insistiu que o código que chega não funciona e pediu uma senha cadastrada por aqui.** Conferido no
+       código: o código é guardado e reaproveitado por 15 min (`OTP_TTL_S=900`), o campo limpa espaços e o e-mail mostra
+       o código no assunto; não achei defeito. Os registros apontam para código antigo (com 8 e-mails iguais, o Hotmail
+       agrupa a conversa e mostra o mais velho em cima), mas sem prova.
+     - **Feito:** `crystal-em-casa/diagnostico/senha-cliente.sh EMAIL` (commit `f01fb77`, sha256 começa em
+       `2465e72eabbaa2e8`): confere que há UMA conta de cliente (papel `user`, sem revisão), pede `SIM`, gera
+       "Crystal" + 6 números, calcula o scrypt dentro do container da API (mesmo formato do app) e grava só
+       `password_hash`; a senha aparece só na tela. Ensaiado num Postgres local: cliente ok, equipe recusada, e-mail
+       inexistente e e-mail malformado recusados; o hash gerado passa no `verifyPassword` do próprio app.
 
