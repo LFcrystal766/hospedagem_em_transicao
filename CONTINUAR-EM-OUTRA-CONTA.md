@@ -4110,3 +4110,11 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **Entregue ao dono:** consulta só de leitura no banco do app (conta: papel, status, motivo de desligamento,
        senha, consentimento; e as últimas 30 entradas em `auth_events`). Esperando a saída.
 
+226. **18/12: "preciso também do login e senha do Portainer e do Chatwoot".** As senhas de entrada só existem como hash
+     (não há como ler de volta); o caminho é trocar por uma nova. Feito `crystal-em-casa/diagnostico/senhas-paineis.sh`
+     (`chatwoot`: lista os usuários e troca a senha de um, Enter = o `ADMIN_EMAIL` do `.segredos` do atendimento, pede
+     `SIM`, senha de 24 caracteres pelo `rails runner`, só na tela; `portainer`: acha o serviço e o volume `/data`, pede
+     `SIM`, para o Portainer, roda `portainer/helper-reset-password:2.45.4` no volume e sobe de novo com as mesmas
+     cópias). Ensaiado com Docker falso (os dois caminhos e e-mail errado). O login do Chatwoot é o `ADMIN_EMAIL` (já
+     no `.env` do item 224).
+
