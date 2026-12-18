@@ -4120,4 +4120,15 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
      - **18/12, o dono perguntou como ficou.** A saída da consulta nunca chegou. Daqui (Supabase): compra segue `active`
        e não há memória da Crystal para esse cliente (`crystal_memoria_unica` vazio para ele): sinal fraco de que ele
        ainda não conversou. Pedi de novo a consulta ou a ficha no painel.
+     - **18/12: saída da consulta. CAUSA: não é bloqueio.** Conta no app `user`, `active`, sem motivo de desligamento,
+       criada em 17/12, **sem senha** (`password_hash` vazio) e **nunca entrou** (`last_seen_at` vazio). Entradas:
+       7× `login_senha_fail` (17/12 16:17 a 22:11), 8× `otp_sent`, 4× `otp_wrong` (três em 13 s às 18:46, logo depois de
+       um código novo) e nenhum `login_ok`, `otp_expired` ou bloqueio. Leitura: ele tenta pela tela de e-mail + senha,
+       sem ter criado senha, e provavelmente digita o código no campo de SENHA; quando vai à tela do código, digita um
+       código antigo (cada pedido novo troca o anterior). Os dois códigos de 18/12 (08:46 e 15:45) nem foram digitados.
+     - **Orientação dada ao suporte:** tocar em "Primeiro acesso: criar senha", digitar o e-mail, usar só o código do
+       e-mail mais novo (ou o que o suporte pegar na ficha, sem pedir outro), digitar na tela do código e criar a senha.
+     - **Melhoria possível no app (não feita):** na tela de senha, quando a conta ainda não tem senha, dizer "você ainda
+       não criou sua senha: toque em Primeiro acesso" em vez do erro genérico. Hoje o erro é igual de propósito (não
+       revelar quem é cliente); precisa de decisão do dono.
 
