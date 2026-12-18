@@ -4098,3 +4098,15 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        computador); o `age -d` decifrou e deixou **`/root/crystal-tudo.env` EM CLARO no disco da VPS**. Pedi: `chmod 600`,
        copiar para o Bitwarden e `shred -u` nele e no `.age`.
 
+225. **18/12: suporte: cliente Valdir (`v***@hotmail.com`) não entra; a equipe pediu 3 ou 4 códigos e ele digita certo e
+     no prazo.** Supabase: compra `active` de 17/12 09:57, `app_verificar_login_email` responde liberado (`t`). A base
+     não é o problema.
+     - **Mecânica que explica "código certo que não entra":** quando o app recusa a entrada por motivo da conta
+       (desligada, inativa, fora do lote, equipe, e-mail desconhecido no app), a tela mostra o pedido de código igual,
+       mas o desafio é "fantasma" (A1, 24/10): nenhum código confere e o cliente vê "código inválido". O motivo real fica
+       em `auth_events` (e na ficha do cliente no painel). Outra causa possível: cada "Pegar código" novo pode trocar o
+       código do desafio que a tela dele espera (`codigo-suporte.ts`: desafio de antes de 06/11 ou sem código cifrado
+       ganha código novo e zera tentativas), e ele digita um anterior.
+     - **Entregue ao dono:** consulta só de leitura no banco do app (conta: papel, status, motivo de desligamento,
+       senha, consentimento; e as últimas 30 entradas em `auth_events`). Esperando a saída.
+
