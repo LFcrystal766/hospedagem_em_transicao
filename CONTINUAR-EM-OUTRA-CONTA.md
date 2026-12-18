@@ -4153,4 +4153,6 @@ Imagens: `ghcr.io/lfcrystal766/crystal-web-chat-{api,web,crystal}:sha-<7>`, gera
        acesso (id novo, nome, e-mail, `user`, `active`, contato e telefone da base) já com a senha provisória. Ensaiado
        num Postgres local (criar, contato com outro e-mail, argumentos inválidos). Comando com os dados dele dado só no
        chat (nome, telefone e id da base vieram do `app_verificar_login_email`).
+     - **18/12: o dono disse "Valdir não deu certo"**, sem a saída do roteiro nem o erro que o cliente vê. Pedi as duas
+       coisas e passei a consulta das entradas dele (só leitura) para ver se a senha foi gravada e o que o app respondeu.
 
