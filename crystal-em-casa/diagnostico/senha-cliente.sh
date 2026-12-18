@@ -8,7 +8,8 @@
 #   com outro e-mail, o e-mail dela passa a ser o da base (como o login faz) e ganha a senha.
 #
 # - Só mexe na senha de UMA conta de cliente (papel "user", nem equipe nem conta de revisão), e só depois de SIM.
-# - A senha é gerada aqui, no formato "Crystal" + 6 números (fácil de digitar), e aparece SÓ na sua tela.
+# - A senha é gerada aqui, só com 10 números (sem maiúscula para o celular trocar), e aparece SÓ na sua tela.
+# - No fim, o roteiro testa a senha nova na própria API, de dentro do servidor, e diz se ela funciona.
 # - A senha é guardada do mesmo jeito que o app guarda (scrypt, N=131072, r=8, p=1), calculada dentro do container da API.
 # - Para trocar depois, o cliente usa "Esqueci a senha" na tela de entrada (código no e-mail e senha nova).
 # - O resto do login segue igual: compra ativa na base, conta não desligada e o OK na política no primeiro acesso.
@@ -67,7 +68,7 @@ fi
 read -rp "Criar a senha provisória para $EMAIL? Digite SIM: " ok
 [ "$ok" = "SIM" ] || { echo "Nada mudou."; exit 0; }
 
-export SENHA; SENHA="Crystal$(python3 -c 'import secrets; print(f"{secrets.randbelow(10**6):06d}")')"
+export SENHA; SENHA="$(python3 -c 'import secrets; print(f"{secrets.randbelow(9*10**9) + 10**9}")')"
 HASH=$(docker exec -i -e SENHA "$API" node -e '
 const { randomBytes, scrypt } = require("node:crypto");
 const sal = randomBytes(16);
@@ -96,13 +97,26 @@ SQL
 )
 fi
 HASH=""
-if printf '%s' "$mudou" | grep -q "$id"; then
+if [ -n "$id" ] && printf '%s' "$mudou" | grep -q "$id"; then
+  export EMAIL
+  teste=$(docker exec -i -e EMAIL -e SENHA "$API" node -e '
+fetch(`http://127.0.0.1:${process.env.PORT || 3001}/auth/senha`, { method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ email: process.env.EMAIL, password: process.env.SENHA }) })
+  .then(async (r) => { let c = ""; try { c = (JSON.parse(await r.text()).error || {}).code || ""; } catch {} console.log(`TESTE ${r.status} ${c}`); })
+  .catch((e) => console.log(`TESTE falhou ${e.name}`));' 2>&1)
   echo
-  echo "  Pronto. Senha provisória de $EMAIL:"
+  case "$teste" in
+    "TESTE 200"*|"TESTE 409"*) echo "  Teste na API: a senha FUNCIONA (o app ainda pede o OK na política no primeiro acesso)." ;;
+    "TESTE 403"*) echo "  Teste na API: a senha confere, mas a conta foi barrada: ${teste#TESTE 403 } (compra ou conta)." ;;
+    "TESTE 401"*) echo "  Teste na API: a senha NÃO conferiu. Me mande esta linha: $teste" ;;
+    *) echo "  Teste na API não rodou ($teste). A senha foi gravada mesmo assim." ;;
+  esac
+  echo
+  echo "  Pronto. Senha provisória de $EMAIL (só números):"
   echo
   echo "      $SENHA"
   echo
-  echo "  Mande ao cliente: entrar com o e-mail e essa senha (tela de entrada normal, campo Senha)."
+  echo "  Mande ao cliente: entrar com o e-mail e essa senha (tela de entrada normal, campo Senha), sem espaço."
   echo "  Para trocar depois: \"Esqueci a senha\" na tela de entrada. Não cole a senha aqui no chat."
 else
   echo "Nada foi gravado."
